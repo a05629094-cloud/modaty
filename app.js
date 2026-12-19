@@ -95,29 +95,9 @@
     var note=document.getElementById("installNote");
     if(note){ note.hidden=false; note.innerHTML=html; }
   }
-  var autoTimer=null, autoLeft=0;
-  function cancelAuto(){
-    if(autoTimer){ clearInterval(autoTimer); autoTimer=null; }
-    setNote("<b>الملف بينزل.</b> أول ما يخلص دوس <b>افتح في ماين كرافت</b>.");
-  }
-  function autoOpen(name, sizeMB){
-    var secs=Math.round(Math.min(45, Math.max(12, 10+(Number(sizeMB)||5)*0.8)));
-    autoLeft=secs;
-    function paint(){
-      setNote("<b>الملف بينزل.</b> هيفتح ماين كرافت لوحده بعد "+autoLeft+" ثانية <button class=\"alt\" id=\"cancelAuto\" style=\"padding:4px 10px;font-size:13px\">إلغاء</button>");
-      var c=document.getElementById("cancelAuto");
-      if(c) c.onclick=cancelAuto;
-    }
-    paint();
-    autoTimer=setInterval(function(){
-      autoLeft--;
-      if(autoLeft<=0){ clearInterval(autoTimer); autoTimer=null; openInMinecraft(name); return; }
-      paint();
-    },1000);
-  }
-  function downloadItem(url, name, sizeMB){
+  function downloadItem(url){
+    setNote("<b>الملف بينزل.</b> استنى لحد ما يخلص (هيظهر إشعار التنزيل)، وبعدها دوس <b>افتح في ماين كرافت</b> أو افتحه من <b>Files \u2190 Downloads</b>.");
     window.location.href=url;
-    autoOpen(name, sizeMB);
   }
   function openInMinecraft(name){
     var path="/storage/emulated/0/Download/"+(name||"");
@@ -126,7 +106,7 @@
     window.location.href=uri;
     setTimeout(function(){
       if(document.visibilityState==="visible"){
-        setNote("لو ماين كرافت مفتحش: افتح الملف من <b>الإشعار</b> أو من <b>Files \u2190 Downloads</b> وهو هيفتح في ماين كرافت. ولو لسه مش بيفتح، نزّل بكروم مش SHAREit.");
+        setNote("لو ماين كرافت مفتحش أو قال <b>Not a valid zip archive</b>: يبقى الملف لسه بينزل أو نزل ناقص. استنى التنزيل يخلص، وبعدين افتحه من <b>Files \u2190 Downloads</b> (من تطبيق الملفات نفسه) وماين كرافت هتظهر في القائمة. ونزّل بكروم مش SHAREit.");
       }
     },1800);
   }
@@ -147,7 +127,7 @@
       +'<dt>التحميلات</dt><dd>'+esc(fmtDownloads(m.downloads)||"—")+'</dd>'
       +'<dt>اسم الملف</dt><dd style="direction:ltr;text-align:right;word-break:break-all">'+esc(m.file)+'</dd></dl>'
       +'<div class="note"><b>طريقة التركيب:</b> '+(INSTALL[m.typeKey]||INSTALL.addon)+' <a href="./guide.html">دليل التركيب كامل</a></div>'
-      +'<div class="note" id="hintLine">دوس <b>تحميل</b>، وماين كرافت هيفتح لوحده بعد ما الملف ينزل.</div>'
+      +'<div class="note" id="hintLine">دوس <b>تحميل</b>، وبعد ما التنزيل يخلص دوس <b>افتح في ماين كرافت</b>.</div>'
       +'<div class="actions"><button class="get" id="dlBtn2">تحميل</button>'
       +'<button class="get" id="openBtn2">افتح في ماين كرافت</button>'
       +'<a class="alt" href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>'
@@ -161,7 +141,7 @@
     var hl=document.getElementById("hintLine");
     if(hl && inAppBrowser()) hl.innerHTML="أنت فاتح الصفحة من متصفح جوّه تطبيق. افتحها في <b>كروم</b> عشان التنزيل يشتغل صح.";
     var dl=document.getElementById("dlBtn2");
-    if(dl) dl.onclick=function(){ downloadItem(m.url, m.file, m.size); };
+    if(dl) dl.onclick=function(){ downloadItem(m.url); };
     var ob=document.getElementById("openBtn2");
     if(ob) ob.onclick=function(){ openInMinecraft(m.file); };
   }
