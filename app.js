@@ -101,12 +101,19 @@
   }
   function openInMinecraft(name){
     var path="/storage/emulated/0/Download/"+(name||"");
-    var uri="minecraft://?"+importArg(name)+"="+encodeURIComponent(path)+"&fromtempfile=1";
+    var uri="minecraft://?"+importArg(name)+"="+encodeURI(path);
     setNote("بنجرب نفتح ماين كرافت…");
     window.location.href=uri;
     setTimeout(function(){
       if(document.visibilityState==="visible"){
-        setNote("لو ماين كرافت قالت <b>Not a valid zip archive</b>: اتأكد إن <b>Minecraft \u2190 Permissions \u2190 Files and media \u2190 Allow management of all files</b> مفعّلة، وإن <b>SHAREit</b> مش المعالج الافتراضي للنوع (Settings \u2190 Apps \u2190 SHAREit \u2190 Open by default \u2190 Clear defaults)، وبعدين افتح الملف من <b>Files \u2190 Downloads</b>.");
+        setNote("لو ماين كرافت قالت <b>Not a valid zip archive</b>: اتأكد إن الملف اللي في Downloads اسمه بالظبط <b>"+(name||"")+"</b> (من غير «(1)»)، وإن <b>Minecraft \u2190 Permissions \u2190 Files and media \u2190 Allow management of all files</b> مفعّلة. <button class=\"alt\" id=\"altImport\" style=\"padding:4px 10px;font-size:13px\">جرّب صيغة تانية</button>");
+        var ab=document.getElementById("altImport");
+        if(ab) ab.onclick=function(){
+          var u2="minecraft://?import="+encodeURI(path);
+          window.__lastImport=u2;
+          setNote("بنجرب الصيغة التانية…");
+          window.location.href=u2;
+        };
       }
     },1800);
   }
