@@ -1,0 +1,169 @@
+(function(){
+  "use strict";
+  var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var PAGE=document.body.getAttribute("data-page")||"home";
+  var PAGES={mods:{t:"مودات (أدونات)",s:"أدونات بتضيف موبات وأدوات وميكانيكا جديدة."},
+             skins:{t:"اسكنات",s:"باقات سكنات .mcpack بتتفعّل من بروفايلك."},
+             maps:{t:"مابات وعوالم",s:"خرايط وعوالم .mcworld تستوردها وتلعب فيها."},
+             packs:{t:"ريسورس باك وشيدرز",s:"تكسشر وواجهات وشيدرز بتغيّر شكل اللعبة."}};
+  var INSTALL={
+    addon:"اضغط <b>تحميل</b>، الملف بينزل على جهازك. افتحه من الإشعار أو من مجلد التنزيلات، ماين كرافت هيفتح ويقولك <b>Import</b>. بعدها: Edit World ← Behavior Packs و Resource Packs وفعّلهم.",
+    pack:"اضغط <b>تحميل</b> وافتح الملف، ماين كرافت هيستورده. فعّله من <b>Settings ← Global Resources</b> أو من إعدادات العالم.",
+    shader:"الشيدرز على بيدروك بتتعبّر كـ <b>Resource Pack</b>: حمّل الملف، افتحه واستورده، وفعّله من <b>Settings ← Global Resources</b>.",
+    world:"اضغط <b>تحميل</b> وافتح الملف، ماين كرافت هيستورد العالم وهيظهر في قائمة <b>Worlds</b>.",
+    skin:"اضغط <b>تحميل</b> وافتح الملف، ماين كرافت هيستورد باقة السكنات. بعدها من <b>Profile ← Skins</b> اختار السكن اللي تحبه."
+  };
+  var state={q:"",cat:"الكل",ver:"",arabic:false,sort:"dl"};
+  var ALL=[], grid=document.getElementById("grid");
+
+  function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();}
+  function numDownloads(s){s=(s||"").replace(/,/g,"").trim();var m=s.match(/^([\d.]+)\s*([KM]?)/);if(!m)return 0;var v=parseFloat(m[1]);if(m[2]==="M")v*=1e6;else if(m[2]==="K")v*=1e3;return v;}
+  function fmtDownloads(s){return s?s.replace(/K$/," ألف").replace(/M$/," مليون"):"";}
+  function fmtDate(iso){if(!iso)return"";var d=new Date(iso+"T00:00:00Z");return isNaN(d)?iso:MONTHS[d.getUTCMonth()]+" "+d.getUTCFullYear();}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function pageItems(){return PAGE==="home"?ALL:ALL.filter(function(m){return m.pageKey===PAGE;});}
+
+  function passes(m){
+    if(state.cat!=="الكل"&&m.cat!==state.cat) return false;
+    if(state.ver&&m.ver!==state.ver) return false;
+    if(state.arabic&&!m.arabic) return false;
+    return true;
+  }
+  function searchHit(m,q){
+    if(!q) return true;
+    var hay=norm([m.name,m.desc,m.cat,m.type,m.slug,m.ver].join(" "));
+    return q.split(" ").every(function(w){return hay.indexOf(w)!==-1;});
+  }
+  function sorted(list){
+    var s=list.slice();
+    if(state.sort==="dl") s.sort(function(a,b){return numDownloads(b.downloads)-numDownloads(a.downloads);});
+    else if(state.sort==="new") s.sort(function(a,b){return (b.updated||"").localeCompare(a.updated||"");});
+    else s.sort(function(a,b){return a.name.localeCompare(b.name,"en");});
+    return s;
+  }
+  function cardHTML(m){
+    var square=(m.typeKey==="pack"||m.typeKey==="shader"||m.typeKey==="skin");
+    var img=m.img?('<img loading="lazy" decoding="async" src="'+esc(m.img)+'" alt="'+esc(m.name)+'" onerror="this.style.display=\'none\'">'):"";
+    return '<div class="card" data-slug="'+esc(m.slug)+'" role="button" tabindex="0" aria-label="'+esc(m.name)+'">'
+      +'<div class="thumb'+(square?' square':'')+'">'+img+'<span class="tbadge">'+esc(m.type)+'</span></div>'
+      +'<div class="cbody"><h3 class="cname">'+esc(m.name)+'</h3><p class="cdesc">'+esc(m.desc)+'</p>'
+      +'<div class="meta"><span class="tag ver">'+esc(m.ver)+'</span><span class="tag">'+esc(m.size)+' ميجا</span></div>'
+      +'<div class="cfoot"><span class="dl">تحميل <b>'+esc(fmtDownloads(m.downloads))+'</b></span>'
+      +'<a class="get" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">تحميل</a></div></div></div>';
+  }
+  function render(){
+    var q=norm(state.q);
+    var list=sorted(pageItems().filter(function(m){return passes(m)&&searchHit(m,q);}));
+    if(PAGE==="home") list=list.slice(0,12);
+    grid.innerHTML=list.map(cardHTML).join("");
+    var em=document.getElementById("empty"); if(em) em.hidden=list.length>0;
+  }
+  function buildControls(){
+    var items=pageItems();
+    var cats=[]; items.forEach(function(m){if(cats.indexOf(m.cat)===-1)cats.push(m.cat);});
+    var counts={}; items.forEach(function(m){counts[m.cat]=(counts[m.cat]||0)+1;});
+    var cw=document.getElementById("cats");
+    if(cw){
+      cw.innerHTML=[["الكل",items.length]].concat(cats.map(function(c){return [c,counts[c]];})).map(function(p){
+        return '<button class="chip" data-cat="'+esc(p[0])+'" aria-pressed="'+(p[0]===state.cat)+'">'+esc(p[0])+' <small>'+p[1]+'</small></button>';
+      }).join("");
+    }
+    var vw=document.getElementById("vers");
+    if(vw){
+      var uniq={}; items.forEach(function(m){if(m.ver)uniq[m.ver]=1;});
+      var vs=Object.keys(uniq).sort(function(a,b){var pa=a.split(".").map(Number),pb=b.split(".").map(Number);for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=pa[i]||0,y=pb[i]||0;if(x!==y)return y-x;}return 0;});
+      vw.innerHTML='<span class="flabel">نسخة بيدروك</span><button class="fchip" data-ver="" aria-pressed="true">الكل</button>'
+        +vs.map(function(v){return '<button class="fchip" data-ver="'+esc(v)+'" aria-pressed="false">'+esc(v)+'</button>';}).join("");
+    }
+    var ab=document.getElementById("arabicBtn");
+    if(ab) ab.setAttribute("aria-pressed",state.arabic);
+  }
+  function openMod(slug){
+    var m=null; for(var i=0;i<ALL.length;i++) if(ALL[i].slug===slug) m=ALL[i];
+    if(!m) return;
+    var square=(m.typeKey==="pack"||m.typeKey==="shader"||m.typeKey==="skin");
+    var img=m.img?('<img src="'+esc(m.img)+'" alt="'+esc(m.name)+'">'):"";
+    document.getElementById("sheet").innerHTML=
+      '<button class="close" id="closeBtn" aria-label="إغلاق">✕</button>'
+      +'<div class="hero-img'+(square?' square':'')+'">'+img+'</div>'
+      +'<div class="sheet-body"><h2 id="mTitle">'+esc(m.name)+'</h2>'
+      +'<div class="sub">'+esc(m.type)+' · '+esc(m.cat)+'</div>'
+      +'<p class="desc">'+esc(m.desc)+'</p>'
+      +'<dl class="kv"><dt>نسخة بيدروك</dt><dd>'+esc(m.ver||"—")+'</dd>'
+      +'<dt>حجم الملف</dt><dd>'+esc(m.size)+' ميجا</dd>'
+      +'<dt>آخر تحديث</dt><dd>'+esc(fmtDate(m.updated))+'</dd>'
+      +'<dt>التحميلات</dt><dd>'+esc(fmtDownloads(m.downloads)||"—")+'</dd>'
+      +'<dt>اسم الملف</dt><dd style="direction:ltr;text-align:right;word-break:break-all">'+esc(m.file)+'</dd></dl>'
+      +'<div class="note"><b>طريقة التركيب:</b> '+(INSTALL[m.typeKey]||INSTALL.addon)+' <a href="./guide.html">دليل التركيب كامل</a></div>'
+      +'<div class="actions"><a class="get" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">تحميل الملف</a>'
+      +'<a class="alt" href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>'
+      +'<button class="alt" id="closeBtn2">رجوع</button></div></div>';
+    document.getElementById("overlay").classList.add("open");
+    document.body.style.overflow="hidden";
+    try{history.replaceState(null,"","#"+m.slug);}catch(e){}
+    document.getElementById("closeBtn").onclick=closeMod;
+    document.getElementById("closeBtn2").onclick=closeMod;
+  }
+  function closeMod(){
+    document.getElementById("overlay").classList.remove("open");
+    document.body.style.overflow="";
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+  }
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest(".get")) return;
+    var c=e.target.closest?e.target.closest(".card"):null;
+    if(c){openMod(c.getAttribute("data-slug"));return;}
+    if(e.target.id==="overlay"){closeMod();return;}
+    var ch=e.target.closest?e.target.closest(".chip"):null;
+    if(ch&&ch.getAttribute("data-cat")){
+      state.cat=ch.getAttribute("data-cat");
+      [].forEach.call(document.querySelectorAll(".chip"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===state.cat);});
+      render();return;
+    }
+    var fc=e.target.closest?e.target.closest(".fchip"):null;
+    if(fc&&fc.getAttribute("data-ver")!==null){
+      state.ver=fc.getAttribute("data-ver");
+      [].forEach.call(document.querySelectorAll(".fchip"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-ver")===state.ver);});
+      render();return;
+    }
+    if(e.target.id==="arabicBtn"){
+      state.arabic=!state.arabic;
+      e.target.setAttribute("aria-pressed",state.arabic);
+      render();
+    }
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape")closeMod();
+    if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();openMod(e.target.getAttribute("data-slug"));}
+  });
+  var qEl=document.getElementById("q"), t=null;
+  if(qEl) qEl.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){state.q=qEl.value;render();},120);});
+  var so=document.getElementById("sort");
+  if(so) so.addEventListener("change",function(e){state.sort=e.target.value;render();});
+  function setOnline(){var o=document.getElementById("offline");if(o)o.classList.toggle("show",!navigator.onLine);}
+  window.addEventListener("online",setOnline);window.addEventListener("offline",setOnline);setOnline();
+  var installPrompt=null;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;var b=document.getElementById("installBtn");if(b)b.classList.add("show");});
+  var ib=document.getElementById("installBtn");
+  if(ib) ib.addEventListener("click",function(){if(!installPrompt)return;installPrompt.prompt();installPrompt.userChoice.then(function(){installPrompt=null;ib.classList.remove("show");});});
+
+  fetch("./mods.json",{cache:"no-cache"}).then(function(r){return r.json();}).then(function(d){
+    ALL=d.items||[];
+    ALL.forEach(function(m){if(!m.source){var c=m.typeKey==="skin"?"skins":(m.typeKey==="world"?"maps":(m.typeKey==="addon"?"addons":"texture-packs"));m.source="https://www.curseforge.com/minecraft-bedrock/"+c+"/"+m.slug;}});
+    if(PAGE==="home"){
+      var counts={}; ALL.forEach(function(m){counts[m.pageKey]=(counts[m.pageKey]||0)+1;});
+      var ew=document.getElementById("entries");
+      if(ew) ew.innerHTML=["mods","skins","maps","packs"].map(function(k){
+        return '<a class="entry" href="./'+k+'.html"><b>'+esc(PAGES[k].t)+'</b><span>'+esc(PAGES[k].s)+'</span><i>'+counts[k]+' عنصر</i></a>';
+      }).join("");
+      var st=document.getElementById("stats");
+      if(st) st.innerHTML='<span class="stat">'+ALL.length+' عنصر</span><span class="stat">4 أقسام</span><span class="stat">كل ملف اتفتح واتفحص</span>';
+      state.sort="new";
+    }
+    buildControls(); render();
+    var h=location.hash.replace("#","");
+    if(h&&ALL.some(function(m){return m.slug===h;})) openMod(h);
+  }).catch(function(){grid.innerHTML='<div class="empty">مش قادر أحمّل القائمة. اتأكد من النت وجرّب تحدّث الصفحة.</div>';});
+
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}
+})();
