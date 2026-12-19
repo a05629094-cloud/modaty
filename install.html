@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التركيب اليدوي — موداتي (بيدروك)</title>
+<meta name="description" content="طريقة تركيب مودات ماين كرافت بيدروك يدويًا على الأندرويد باستخدام ZArchiver، لما استيراد الملفات في اللعبة ما يشتغلش.">
+<meta name="theme-color" content="#081426">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon-32-v2.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-v3.png">
+<style>
+:root{
+  --bg:#081426; --bg2:#0b1c33; --card:#102a4c; --champ:#d9c08c; --champ2:#f2e3bf;
+  --txt:#e9eff8; --muted:#93a6c2; --line:rgba(217,192,140,.18); --line2:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--txt);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(217,192,140,.10), transparent 60%),
+    radial-gradient(700px 400px at 10% 0%, rgba(63,110,180,.18), transparent 65%),
+    var(--bg);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Kufi Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased
+}
+a{color:var(--champ2)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header.head{position:sticky;top:0;z-index:20;background:rgba(8,20,38,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.head-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--txt);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:50%}
+.brand b{color:var(--champ2)}
+.head-sp{flex:1}
+.head-link{font-size:14px;color:var(--txt);opacity:.85;border:1px solid var(--line);padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
+h1{font-size:clamp(24px,5vw,32px);margin:26px 0 6px;line-height:1.35}
+.lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+h2{font-size:19px;margin:30px 0 8px;color:var(--champ2)}
+h3{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-inline-start:22px}
+li{margin-bottom:6px}
+code{background:rgba(255,255,255,.07);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:13.5px;direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace}
+.box{border:1px solid var(--line);background:rgba(217,192,140,.06);border-radius:14px;padding:14px 16px;margin:14px 0}
+.box.warn{border-color:rgba(230,140,110,.35);background:rgba(230,140,110,.07)}
+.card{border:1px solid var(--line2);background:rgba(16,42,76,.5);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h3{margin-top:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.toc a{font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--txt);text-decoration:none;opacity:.9}
+footer.site{border-top:1px solid var(--line2);margin-top:36px;padding:22px 0 34px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="./"><img src="./logo.png" alt="شعار علي أحمد"><span>مودا<b>تي</b></span></a>
+    <div class="head-sp"></div>
+    <a class="head-link" href="./guide.html">الدليل</a>
+    <a class="head-link" href="./">الرئيسية</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>التركيب اليدوي — لو ماين كرافت مش بتستورد الملف</h1>
+  <p class="lead">دي طريقة بديلة من غير استيراد اللعبة. محتاجينها دلوقتي لأن استيراد الملفات في ماين كرافت بيدروك على أندرويد فيه مشكلة معروفة عند موجانج من نسخة 26.30 (اللعبة بتفتح والملف مبيتثبتش).</p>
+
+  <div class="box warn">الطريقة دي بتشتغل على أي نسخة، بس محتاجة ملف مدير ملفات يقرا مجلد بيانات اللعبة. هنستخدم <b>ZArchiver</b>.</div>
+
+  <h2>1. جهّز الملف</h2>
+  <ol>
+    <li>من الموقع اضغط <b>تحميل</b> على المود، والملف هينزل في مجلد <b>Downloads</b>.</li>
+    <li>نزّل <b>ZArchiver</b> من جوجل بلاي وافتحه.</li>
+    <li>أول ما يطلب منك صلاحية، اختار <b>السماح</b>. ولو مبطلبش: Settings ← Apps ← ZArchiver ← Permissions ← <b>All files access</b> ← فعّلها.</li>
+  </ol>
+
+  <h2>2. فك الملف</h2>
+  <ol>
+    <li>في ZArchiver افتح <b>Download</b>، واضغط على الملف اللي نزّلته.</li>
+    <li>اختار <b>Extract here</b> (استخراج هنا).</li>
+    <li>هتلاقي فولدر جديد جواه ملف <code>manifest.json</code> — ده الباك نفسه.</li>
+  </ol>
+  <div class="card">
+    <h3>لو الملف <code>.mcaddon</code></h3>
+    <p>استخرجه الأول. جواه ممكن تلاقي ملف واحد أو أكتر (<code>.mcpack</code> أو فولدرات). كل واحد بيتعامل لوحده: اللي فيه <code>"type": "data"</code> في الـmanifest يروح لمجلد <b>behavior_packs</b>، واللي فيه <code>"type": "resources"</code> يروح لمجلد <b>resource_packs</b>. ولو فيه باكين، لازم الاتنين يتحطوا.</p>
+  </div>
+
+  <h2>3. انسخ الباك لمكان اللعبة</h2>
+  <p>انسخ الفولدر (اللي فيه <code>manifest.json</code>) للمسار ده:</p>
+  <ul>
+    <li>ريسورس باك / شيدر / سكن: <code>/storage/emulated/0/Android/data/com.mojang.minecraftpe/files/games/com.mojang/resource_packs</code></li>
+    <li>أدون (سلوك/سكربت): <code>/storage/emulated/0/Android/data/com.mojang.minecraftpe/files/games/com.mojang/behavior_packs</code></li>
+    <li>باقة سكنات: <code>/storage/emulated/0/Android/data/com.mojang.minecraftpe/files/games/com.mojang/skin_packs</code></li>
+  </ul>
+
+  <h2>4. لو أندرويد رفض مجلد Android/data</h2>
+  <ol>
+    <li>اتأكد إن صلاحية <b>All files access</b> مفعّلة لـ ZArchiver.</li>
+    <li>في ZArchiver فعّل <b>إظهار الملفات المخفية</b> من الإعدادات.</li>
+    <li>لو برضه مقفول: افتح ماين كرافت ← Settings ← Storage ← <b>File Storage Location</b> ← اختار <b>External</b>، واقفل اللعبة وافتحها، وبعدين جرّب تاني.</li>
+  </ol>
+
+  <h2>5. فعّل الباك جوه اللعبة</h2>
+  <ol>
+    <li>اقفل ماين كرافت من الريسنت وافتحها تاني (عشان تقرا المجلدات).</li>
+    <li>ريسورس باك أو شيدر: Settings ← <b>Global Resources</b> ← <b>My Packs</b> ← فعّله.</li>
+    <li>أدون: افتح العالم ← <b>Edit</b> ← <b>Behavior Packs</b> ← <b>My Packs</b> ← فعّله. ولو معاه ريسورس باك، فعّله من <b>Resource Packs</b> في نفس الشاشة.</li>
+    <li>باقة سكنات: من <b>Profile ← Skins</b> هتلاقي الباقة ظهرت.</li>
+  </ol>
+
+  <div class="box warn"><b>قبل ما تفعّل أدون على عالم قديم:</b> خد نسخة من العالم (Copy World) الأول.</div>
+
+  <h2>لو الباك مش ظاهر</h2>
+  <ul>
+    <li>اتأكد إن الفولدر اللي نسخته هو اللي فيه <code>manifest.json</code> بالظبط، مش فولدر فوقه بفولدر زيادة.</li>
+    <li>اتأكد إنك حطيته في المجلد الصح (resource_packs مش behavior_packs والعكس).</li>
+    <li>اقفل اللعبة تمامًا وافتحها من جديد.</li>
+  </ul>
+
+  <p><a href="./guide.html">رجوع للدليل العادي</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap">صانع التطبيق: <b style="color:var(--champ2)">علي أحمد</b> — موداتي، كتالوج عربي لمودات ماين كرافت بيدروك.</div>
+</footer>
+</body>
+</html>
