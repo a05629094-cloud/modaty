@@ -101,21 +101,32 @@
   }
   function openInMinecraft(name){
     var path="/storage/emulated/0/Download/"+(name||"");
-    var uri="minecraft://?"+importArg(name)+"="+encodeURI(path);
-    setNote("بنجرب نفتح ماين كرافت…");
-    window.location.href=uri;
-    setTimeout(function(){
-      if(document.visibilityState==="visible"){
-        setNote("لو ماين كرافت قالت <b>Not a valid zip archive</b>: اتأكد إن الملف اللي في Downloads اسمه بالظبط <b>"+(name||"")+"</b> (من غير «(1)»)، وإن <b>Minecraft \u2190 Permissions \u2190 Files and media \u2190 Allow management of all files</b> مفعّلة. <button class=\"alt\" id=\"altImport\" style=\"padding:4px 10px;font-size:13px\">جرّب صيغة تانية</button>");
-        var ab=document.getElementById("altImport");
-        if(ab) ab.onclick=function(){
-          var u2="minecraft://?import="+encodeURI(path);
-          window.__lastImport=u2;
-          setNote("بنجرب الصيغة التانية…");
-          window.location.href=u2;
-        };
-      }
-    },1800);
+    var enc=encodeURI(path);
+    var variants=[
+      "minecraft://?importaddon="+enc,
+      "minecraft://?import="+enc,
+      "minecraft://?importaddon="+enc+"&fromtempfile=1",
+      "minecraft://?importpack="+enc+"&fromtempfile=1",
+      "minecraft://?importload="+enc,
+      "minecraft://?importaddon="+encodeURI("file://"+path)
+    ];
+    var vi=0;
+    function fire(){
+      var u=variants[vi];
+      window.__lastImport=u;
+      setNote("بنجرب نفتح ماين كرافت… <small>(صيغة "+(vi+1)+" من "+variants.length+")</small>");
+      window.location.href=u;
+      setTimeout(function(){
+        if(document.visibilityState==="visible"){
+          var more=vi+1<variants.length;
+          setNote("لو ماين كرافت قالت <b>Not a valid zip archive</b>: اتأكد إن الملف في Downloads اسمه بالظبط <b>"+(name||"")+"</b> (من غير «(1)»)، وإن <b>Minecraft \u2190 Permissions \u2190 Files and media \u2190 Allow management of all files</b> مفعّلة."
+            +(more?' <button class=\"alt\" id=\"altImport\" style=\"padding:4px 10px;font-size:13px\">جرّب صيغة تانية ('+(vi+2)+' من '+variants.length+')</button>':''));
+          var ab=document.getElementById("altImport");
+          if(ab) ab.onclick=function(){ vi++; fire(); };
+        }
+      },1800);
+    }
+    fire();
   }
   function openMod(slug){
     var m=null; for(var i=0;i<ALL.length;i++) if(ALL[i].slug===slug) m=ALL[i];
