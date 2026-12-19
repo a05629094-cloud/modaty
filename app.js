@@ -101,7 +101,8 @@
   }
   function openInMinecraft(name){
     var path="/storage/emulated/0/Download/"+(name||"");
-    var uri="minecraft://?"+importArg(name)+"="+encodeURIComponent(path)+"&fromtempfile=1";
+    var uri="minecraft://?"+importArg(name)+"="+encodeURI(path);
+    window.__lastImport=uri;
     setNote("بنجرب نفتح ماين كرافت…");
     window.location.href=uri;
     setTimeout(function(){
