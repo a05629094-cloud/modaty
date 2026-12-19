@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>موداتي — مودات ماين كرافت بالعربي</title>
+<meta name="description" content="كتالوج عربي لمودات ماين كرافت: صور وشرح بالعربي، نسخ اللعبة واللودر اللي بيشتغل عليها، وروابط تحميل رسمية من Modrinth.">
+<meta name="theme-color" content="#081426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="موداتي — مودات ماين كرافت بالعربي">
+<meta property="og:description" content="65 مود حقيقي بشرح عربي وروابط رسمية من Modrinth.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{
+  --bg:#081426; --bg2:#0b1c33; --card:#102a4c; --card2:#132f55;
+  --champ:#d9c08c; --champ2:#f2e3bf; --txt:#e9eff8; --muted:#93a6c2;
+  --line:rgba(217,192,140,.18); --line2:rgba(255,255,255,.07);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(217,192,140,.10), transparent 60%),
+    radial-gradient(700px 400px at 10% 0%, rgba(63,110,180,.18), transparent 65%),
+    var(--bg);
+  color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Kufi Arabic",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{color:var(--champ2);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.head{
+  position:sticky;top:0;z-index:30;
+  background:rgba(8,20,38,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line2);
+}
+.head-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.2px}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand b{color:var(--champ2);font-weight:800}
+.head-sp{flex:1}
+.head-link{
+  font-size:14px;color:var(--txt);opacity:.85;border:1px solid var(--line);
+  padding:7px 12px;border-radius:999px;white-space:nowrap
+}
+.head-link:hover{opacity:1;border-color:var(--champ)}
+.btn-install{
+  display:none;background:var(--champ);color:#0a1830;font-weight:800;font-size:14px;
+  border:0;border-radius:999px;padding:8px 14px;cursor:pointer
+}
+.btn-install.show{display:inline-block}
+
+.hero{padding:26px 0 10px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5.2vw,34px);line-height:1.35;font-weight:800}
+.hero h1 span{color:var(--champ)}
+.hero p{margin:0;color:var(--muted);font-size:15px;max-width:62ch}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stat{
+  border:1px solid var(--line);border-radius:12px;padding:6px 11px;
+  font-size:13px;color:var(--champ2);background:rgba(217,192,140,.05)
+}
+
+.searchbar{position:relative;margin:18px 0 12px}
+.searchbar input{
+  width:100%;padding:14px 46px 14px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);color:var(--txt);
+  font-size:16px;font-family:inherit;outline:none
+}
+.searchbar input::placeholder{color:#7d90ad}
+.searchbar input:focus{border-color:var(--champ);box-shadow:0 0 0 3px rgba(217,192,140,.12)}
+.searchbar .ico{position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);opacity:.6;pointer-events:none}
+
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--txt);
+  border-radius:999px;padding:8px 14px;font-size:14px;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:6px;white-space:nowrap
+}
+.chip small{opacity:.55;font-size:11px}
+.chip[aria-pressed="true"]{background:var(--champ);border-color:var(--champ);color:#0a1830;font-weight:700}
+.chip[aria-pressed="true"] small{opacity:.75}
+
+.filters{
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  padding:12px 14px;border:1px solid var(--line2);border-radius:14px;
+  background:rgba(16,42,76,.45);margin-bottom:18px
+}
+.fgroup{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.flabel{font-size:12.5px;color:var(--muted);margin-inline-end:2px}
+.fchip{
+  border:1px solid var(--line2);background:transparent;color:var(--txt);
+  border-radius:9px;padding:5px 10px;font-size:13px;font-family:inherit;cursor:pointer
+}
+.fchip[aria-pressed="true"]{border-color:var(--champ);color:var(--champ2);background:rgba(217,192,140,.10)}
+select.fsel{
+  background:var(--card);color:var(--txt);border:1px solid var(--line);
+  border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit
+}
+
+#grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:30px}
+@media(min-width:620px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){#grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);
+  border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:start;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  padding:0;font-family:inherit;color:inherit
+}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--line);box-shadow:0 14px 30px -18px rgba(0,0,0,.9);outline:none}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0e2340,#173a66);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.icon{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%, #1b3f6e, #0d2140 70%)}
+.thumb.icon img{width:38%;height:38%;object-fit:contain;border-radius:14px}
+.tbadge{
+  position:absolute;inset-inline-start:9px;top:9px;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:999px;background:rgba(8,20,38,.78);
+  border:1px solid var(--line);color:var(--champ2);backdrop-filter:blur(4px)
+}
+.cbody{padding:13px 14px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cname{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;letter-spacing:.1px}
+.cdesc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:5px}
+.tag{
+  font-size:11px;border:1px solid var(--line2);border-radius:6px;
+  padding:2px 7px;color:#b9c8dc;background:rgba(255,255,255,.02)
+}
+.tag.loader{border-color:rgba(217,192,140,.30);color:var(--champ2)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
+.dl{font-size:11.5px;color:var(--muted)}
+.dl b{color:#cfdcee;font-weight:700}
+.get{
+  background:var(--champ);color:#0a1830;font-weight:800;font-size:13px;
+  border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:6px
+}
+.get:hover{background:var(--champ2)}
+.empty{
+  text-align:center;color:var(--muted);padding:44px 10px;font-size:14.5px
+}
+
+footer.site{border-top:1px solid var(--line2);padding:26px 0 34px;margin-top:10px;color:var(--muted);font-size:13px}
+footer.site .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer.site b{color:var(--champ2)}
+
+/* modal */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(4,10,20,.74);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto
+}
+.overlay.open{display:flex}
+.sheet{
+  width:100%;max-width:680px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;margin:auto;position:relative
+}
+.sheet .hero-img{aspect-ratio:16/9;background:#0e2340}
+.sheet .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet .hero-img.icon{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%, #1b3f6e, #0d2140 70%)}
+.sheet .hero-img.icon img{width:26%;height:26%;object-fit:contain;border-radius:16px}
+.close{
+  position:absolute;inset-inline-end:10px;top:10px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(8,20,38,.8);color:var(--txt);font-size:18px;
+  cursor:pointer;line-height:1;display:grid;place-items:center
+}
+.sheet-body{padding:18px}
+.sheet-body h2{margin:0 0 4px;font-size:21px;font-weight:800}
+.sheet-body .sub{color:var(--champ2);font-size:13px;margin-bottom:12px}
+.sheet-body p.desc{margin:0 0 16px;color:#cdd9e8;font-size:14.5px;line-height:1.75}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px;margin-bottom:16px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;color:#dbe6f4}
+.note{
+  border:1px solid var(--line);background:rgba(217,192,140,.06);border-radius:12px;
+  padding:11px 13px;font-size:13px;color:#d8e2f0;margin-bottom:16px;line-height:1.7
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .get{padding:11px 18px;font-size:14px}
+.actions .alt{
+  border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-size:14px;
+  color:var(--txt);background:transparent;font-family:inherit;cursor:pointer
+}
+.offline{
+  display:none;background:#3a2a12;color:#f3e2bd;border-bottom:1px solid rgba(217,192,140,.3);
+  text-align:center;font-size:13px;padding:7px 12px
+}
+.offline.show{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="offline" id="offline">انت أوفلاين — بتشوف النسخة المحفوظة على جهازك.</div>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="موداتي">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3 29 10v12L16 29 3 22V10z" fill="none" stroke="#d9c08c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M3 10l13 7 13-7M16 17v12" fill="none" stroke="#d9c08c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 3 29 10 16 17 3 10z" fill="rgba(217,192,140,.18)"/>
+      </svg>
+      <span>مودا<b>تي</b></span>
+    </a>
+    <div class="head-sp"></div>
+    <button class="btn-install" id="installBtn">ثبّت التطبيق</button>
+    <a class="head-link" href="./guide.html">دليل التركيب</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>كل مودات ماين كرافت <span>بالعربي</span> في مكان واحد</h1>
+    <p>مودات حقيقية بصورة وشرح بالعربي، ونسخ اللعبة واللودر اللي بتشتغل عليها. والتحميل من الصفحة الرسمية على Modrinth على طول.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="دوّر على مود… Sodium، شيدر، ديكور، خرايط" aria-label="بحث" autocomplete="off">
+    <span class="ico" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fb0c8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </span>
+  </div>
+
+  <div class="cats" id="cats" role="group" aria-label="الأقسام"></div>
+
+  <div class="filters">
+    <div class="fgroup">
+      <span class="flabel">نسخة اللعبة</span>
+      <select class="fsel" id="ver" aria-label="نسخة اللعبة"><option value="">كل النسخ</option></select>
+    </div>
+    <div class="fgroup" id="loaders" role="group" aria-label="اللودر">
+      <span class="flabel">اللودر</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">الترتيب</span>
+      <select class="fsel" id="sort" aria-label="الترتيب">
+        <option value="dl">الأكثر تحميلًا</option>
+        <option value="new">الأحدث تحديثًا</option>
+        <option value="az">الاسم</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="grid" aria-live="polite"></div>
+  <div class="empty" id="empty" hidden>مفيش مود بالشروط دي. جرّب تشيل فلتر أو تدوّر باسم تاني.</div>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div>إعداد: <b>علي أحمد</b></div>
+    <div>كل الملفات بتتحمّل من صفحاتها الرسمية على <b>Modrinth</b>. إحنا مش بنرفع أي ملف ولا بنعمل ريبوست لأي مود.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var LOADER_LABEL={fabric:"Fabric",forge:"Forge",neoforge:"NeoForge",quilt:"Quilt",iris:"Iris",optifine:"OptiFine"};
+  var LOADER_ORDER=["fabric","forge","neoforge","quilt","iris","optifine"];
+  var VERSIONS=["26.4.1","26.4","26.3","26.2","26.1.2","1.21.11","1.21.9","1.21.5","1.21.1","1.20.1"];
+  var CAT_ORDER=["الكل","أداء","بناء وديكور","مغامرات وعوالم","إضاءة وشيدرز","مودات عربية","أدوات مساعدة"];
+  var INSTALL={
+    mod:"حط ملف <b>.jar</b> في مجلد <b>mods</b> بعد ما تكون مثبّت Fabric أو Forge أو NeoForge. لو المود محتاج مود تاني (زي Fabric API)، هتلاقيه مكتوب في صفحته.",
+    shader:"نزّل <b>Iris</b> الأول (موجود في قسم إضاءة وشيدرز)، وبعدين حط ملف الشيدر في مجلد <b>shaderpacks</b>.",
+    resourcepack:"حط الملف في مجلد <b>resourcepacks</b>، وبعدين من جوه اللعبة: Options ← Resource Packs ← اختاره."
+  };
+  var state={q:"",cat:"الكل",ver:"",loader:"",sort:"dl"};
+  var MODS=[], grid=document.getElementById("grid");
+
+  function norm(s){
+    return (s||"").toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+      .replace(/\s+/g," ").trim();
+  }
+  function fmtDownloads(n){
+    if(n>=1e6) return (n/1e6).toFixed(n>=1e7?0:1).replace(".0","")+" مليون";
+    if(n>=1e3) return Math.round(n/1e3)+" ألف";
+    return String(n);
+  }
+  function fmtDate(iso){
+    if(!iso) return "";
+    var d=new Date(iso+"T00:00:00Z");
+    if(isNaN(d)) return iso;
+    return MONTHS[d.getUTCMonth()]+" "+d.getUTCFullYear();
+  }
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function passes(m){
+    if(state.cat!=="الكل" && m.cat!==state.cat) return false;
+    if(state.ver && m.versions.indexOf(state.ver)===-1) return false;
+    if(state.loader){
+      if(m.typeKey==="resourcepack") return true;
+      if(m.loaders.indexOf(state.loader)!==-1) return true;
+      if(m.typeKey==="shader" && ["fabric","neoforge","quilt"].indexOf(state.loader)!==-1) return true;
+      return false;
+    }
+    return true;
+  }
+  function searchHit(m,q){
+    if(!q) return true;
+    var hay=norm([m.name,m.desc,m.cat,m.type,m.slug,m.loaders.join(" ")].join(" "));
+    return q.split(" ").every(function(w){return hay.indexOf(w)!==-1;});
+  }
+  function sorted(list){
+    var s=list.slice();
+    if(state.sort==="dl") s.sort(function(a,b){return b.downloads-a.downloads;});
+    else if(state.sort==="new") s.sort(function(a,b){return (b.updated||"").localeCompare(a.updated||"");});
+    else s.sort(function(a,b){return a.name.localeCompare(b.name,"en");});
+    return s;
+  }
+
+  function cardHTML(m){
+    var loaders=m.typeKey==="resourcepack"?[]:m.loaders.slice().sort(function(a,b){return LOADER_ORDER.indexOf(a)-LOADER_ORDER.indexOf(b);});
+    var tags=loaders.map(function(l){return '<span class="tag loader">'+esc(LOADER_LABEL[l]||l)+'</span>';}).join("");
+    var vers=m.versions.slice(0,2).map(function(v){return '<span class="tag">'+esc(v)+'</span>';}).join("");
+    if(m.versions.length>2) vers+='<span class="tag">+'+(m.versions.length-2)+'</span>';
+    var img=m.img?('<img loading="lazy" decoding="async" src="'+esc(m.img)+'" alt="'+esc(m.name)+'" onerror="this.style.display=\'none\'">'):"";
+    return '<button class="card" data-slug="'+esc(m.slug)+'" aria-label="'+esc(m.name)+'">'
+      + '<div class="thumb'+(m.shot?'':' icon')+'">'+img+'<span class="tbadge">'+esc(m.type)+'</span></div>'
+      + '<div class="cbody">'
+      +   '<h3 class="cname">'+esc(m.name)+'</h3>'
+      +   '<p class="cdesc">'+esc(m.desc)+'</p>'
+      +   '<div class="meta">'+tags+vers+'</div>'
+      +   '<div class="cfoot"><span class="dl">تحميل <b>'+esc(fmtDownloads(m.downloads))+'</b></span>'
+      +   '<span class="get">تحميل</span></div>'
+      + '</div></button>';
+  }
+
+  function render(){
+    var q=norm(state.q);
+    var list=sorted(MODS.filter(function(m){return passes(m)&&searchHit(m,q);}));
+    grid.innerHTML=list.map(cardHTML).join("");
+    document.getElementById("empty").hidden=list.length>0;
+    document.getElementById("stats").innerHTML=
+      '<span class="stat">'+MODS.length+' مود</span>'
+      +'<span class="stat">'+(CAT_ORDER.length-1)+' أقسام</span>'
+      +'<span class="stat">روابط رسمية متأكدين منها</span>';
+  }
+
+  function buildControls(){
+    var cats=document.getElementById("cats");
+    var counts={};
+    MODS.forEach(function(m){counts[m.cat]=(counts[m.cat]||0)+1;});
+    cats.innerHTML=CAT_ORDER.map(function(c){
+      var n=c==="الكل"?MODS.length:(counts[c]||0);
+      return '<button class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(c===state.cat)+'">'+esc(c)+' <small>'+n+'</small></button>';
+    }).join("");
+    var ver=document.getElementById("ver");
+    VERSIONS.forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;ver.appendChild(o);});
+    var lw=document.getElementById("loaders");
+    ["","fabric","forge","neoforge","quilt"].forEach(function(l){
+      var b=document.createElement("button");
+      b.className="fchip";b.dataset.loader=l;b.setAttribute("aria-pressed",l===state.loader);
+      b.textContent=l===""?"الكل":LOADER_LABEL[l];
+      lw.appendChild(b);
+    });
+  }
+
+  function openMod(slug){
+    var m=null;
+    for(var i=0;i<MODS.length;i++) if(MODS[i].slug===slug) m=MODS[i];
+    if(!m) return;
+    var sheet=document.getElementById("sheet");
+    var loaders=m.typeKey==="resourcepack"?[]:m.loaders.slice().sort(function(a,b){return LOADER_ORDER.indexOf(a)-LOADER_ORDER.indexOf(b);});
+    var img=m.img?('<img src="'+esc(m.img)+'" alt="'+esc(m.name)+'">'):"";
+    sheet.innerHTML=
+      '<button class="close" id="closeBtn" aria-label="إغلاق">✕</button>'
+      +'<div class="hero-img'+(m.shot?'':' icon')+'">'+img+'</div>'
+      +'<div class="sheet-body">'
+      + '<h2 id="mTitle">'+esc(m.name)+'</h2>'
+      + '<div class="sub">'+esc(m.type)+' · '+esc(m.cat)+'</div>'
+      + '<p class="desc">'+esc(m.desc)+'</p>'
+      + '<dl class="kv">'
+      +   '<dt>نسخ اللعبة</dt><dd>'+esc(m.versions.join(" · ")||"—")+'</dd>'
+      +   '<dt>بيشتغل على</dt><dd>'+esc(loaders.map(function(l){return LOADER_LABEL[l]||l;}).join(" · ")||"ماين كرافت")+'</dd>'
+      +   '<dt>آخر تحديث</dt><dd>'+esc(fmtDate(m.updated))+'</dd>'
+      +   '<dt>التحميلات</dt><dd>'+esc(fmtDownloads(m.downloads))+'</dd>'
+      + '</dl>'
+      + '<div class="note"><b>طريقة التركيب:</b> '+(INSTALL[m.typeKey]||INSTALL.mod)+' <a href="./guide.html">دليل التركيب كامل</a></div>'
+      + '<div class="actions"><a class="get" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">فتح صفحة المود على Modrinth</a>'
+      + '<button class="alt" id="closeBtn2">رجوع</button></div>'
+      + '</div>';
+    document.getElementById("overlay").classList.add("open");
+    document.body.style.overflow="hidden";
+    try{history.replaceState(null,"","#"+m.slug);}catch(e){}
+    document.getElementById("closeBtn").onclick=closeMod;
+    document.getElementById("closeBtn2").onclick=closeMod;
+  }
+  function closeMod(){
+    document.getElementById("overlay").classList.remove("open");
+    document.body.style.overflow="";
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+  }
+
+  document.addEventListener("click",function(e){
+    var c=e.target.closest?e.target.closest(".card"):null;
+    if(c){openMod(c.dataset.slug);return;}
+    if(e.target.id==="overlay"){closeMod();return;}
+    var ch=e.target.closest?e.target.closest(".chip"):null;
+    if(ch&&ch.dataset.cat){
+      state.cat=ch.dataset.cat;
+      [].forEach.call(document.querySelectorAll(".chip"),function(b){b.setAttribute("aria-pressed",b.dataset.cat===state.cat);});
+      render();return;
+    }
+    var lc=e.target.closest?e.target.closest(".fchip"):null;
+    if(lc&&lc.dataset.loader!==undefined){
+      state.loader=lc.dataset.loader;
+      [].forEach.call(document.querySelectorAll(".fchip"),function(b){b.setAttribute("aria-pressed",b.dataset.loader===state.loader);});
+      render();return;
+    }
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMod();});
+
+  var qEl=document.getElementById("q");
+  var t=null;
+  qEl.addEventListener("input",function(){
+    clearTimeout(t);
+    t=setTimeout(function(){state.q=qEl.value;render();},120);
+  });
+  document.getElementById("ver").addEventListener("change",function(e){state.ver=e.target.value;render();});
+  document.getElementById("sort").addEventListener("change",function(e){state.sort=e.target.value;render();});
+
+  function setOnline(){document.getElementById("offline").classList.toggle("show",!navigator.onLine);}
+  window.addEventListener("online",setOnline);window.addEventListener("offline",setOnline);setOnline();
+
+  var installPrompt=null;
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();installPrompt=e;document.getElementById("installBtn").classList.add("show");
+  });
+  document.getElementById("installBtn").addEventListener("click",function(){
+    if(!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt.userChoice.then(function(){installPrompt=null;document.getElementById("installBtn").classList.remove("show");});
+  });
+
+  fetch("./mods.json",{cache:"no-cache"})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      MODS=d.mods||[];
+      buildControls();render();
+      var h=location.hash.replace("#","");
+      if(h&&MODS.some(function(m){return m.slug===h;})) openMod(h);
+    })
+    .catch(function(){
+      grid.innerHTML='<div class="empty">مش قادر أحمّل قائمة المودات. اتأكد من النت وجرّب تحدّث الصفحة.</div>';
+    });
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>

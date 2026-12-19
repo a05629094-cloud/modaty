@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل التركيب — موداتي</title>
+<meta name="description" content="شرح بالعربي: إزاي تثبّت Fabric و Forge و NeoForge، فين مجلد mods، وإزاي تحط المودات والشيدرز والريسورس باك من غير أخطاء.">
+<meta name="theme-color" content="#081426">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{
+  --bg:#081426; --bg2:#0b1c33; --card:#102a4c; --champ:#d9c08c; --champ2:#f2e3bf;
+  --txt:#e9eff8; --muted:#93a6c2; --line:rgba(217,192,140,.18); --line2:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--txt);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(217,192,140,.10), transparent 60%),
+    radial-gradient(700px 400px at 10% 0%, rgba(63,110,180,.18), transparent 65%),
+    var(--bg);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Kufi Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased
+}
+a{color:var(--champ2)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header.head{position:sticky;top:0;z-index:20;background:rgba(8,20,38,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.head-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--txt);text-decoration:none}
+.brand svg{width:26px;height:26px}
+.brand b{color:var(--champ2)}
+.head-sp{flex:1}
+.head-link{font-size:14px;color:var(--txt);opacity:.85;border:1px solid var(--line);padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
+h1{font-size:clamp(24px,5vw,32px);margin:26px 0 6px;line-height:1.35}
+.lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+h2{font-size:19px;margin:30px 0 8px;color:var(--champ2)}
+h3{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-inline-start:22px}
+li{margin-bottom:6px}
+code{background:rgba(255,255,255,.07);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:13.5px;direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace}
+.box{border:1px solid var(--line);background:rgba(217,192,140,.06);border-radius:14px;padding:14px 16px;margin:14px 0}
+.box.warn{border-color:rgba(230,140,110,.35);background:rgba(230,140,110,.07)}
+.card{border:1px solid var(--line2);background:rgba(16,42,76,.5);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h3{margin-top:0}
+.paths{display:grid;gap:8px;margin:10px 0 4px}
+.paths div{font-size:14px;color:#cfdcee}
+.paths span{color:var(--muted);font-size:13px}
+footer.site{border-top:1px solid var(--line2);margin-top:36px;padding:22px 0 34px;color:var(--muted);font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.toc a{font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--txt);text-decoration:none;opacity:.9}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3 29 10v12L16 29 3 22V10z" fill="none" stroke="#d9c08c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M3 10l13 7 13-7M16 17v12" fill="none" stroke="#d9c08c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 3 29 10 16 17 3 10z" fill="rgba(217,192,140,.18)"/>
+      </svg>
+      <span>مودا<b>تي</b></span>
+    </a>
+    <div class="head-sp"></div>
+    <a class="head-link" href="./">كل المودات</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>دليل تركيب المودات بالعربي</h1>
+  <p class="lead">من أول ما تنزّل اللودر لحد ما المود يشتغل جوّه اللعبة. الخطوات بالترتيب، والأخطاء اللي بتخلي اللعبة تعمل كراش في الآخر.</p>
+
+  <div class="toc">
+    <a href="#loader">اختار اللودر</a>
+    <a href="#fabric">Fabric</a>
+    <a href="#forge">Forge</a>
+    <a href="#neoforge">NeoForge</a>
+    <a href="#folder">مجلد mods</a>
+    <a href="#install">تركيب مود</a>
+    <a href="#shaders">الشيدرز</a>
+    <a href="#packs">الريسورس باك</a>
+    <a href="#mistakes">أخطاء شائعة</a>
+  </div>
+
+  <h2 id="loader">1. أول حاجة: نسخة اللعبة واللودر</h2>
+  <p>ماين كرافت لوحدها مش بتقرا مودات. المودات بتحتاج <b>لودر</b> (برنامج بيتحمّل على نسخة اللعبة وبيخليها تشتغل المودات). في التلاتة المشهورين:</p>
+  <ul>
+    <li><b>Fabric</b> — الأخف والأسرع، وأغلب مودات الأداء والشيدرز بتشتغل عليه. لازم تنزّل معاه <b>Fabric API</b>.</li>
+    <li><b>Forge</b> — الأقدم والأشهر، مودات كتير قديمة أو كبيرة بتشتغل عليه بس.</li>
+    <li><b>NeoForge</b> — نسخة حديثة من Forge، ومعظم المودات الكبيرة بتنتقل ليه دلوقتي.</li>
+  </ul>
+  <div class="box">في كل مود في الموقع مكتوب «بيشتغل على» إيه ونسخ اللعبة اللي بيدعمها. اختار نسخة اللعبة واللودر الصح من صفحة المود على Modrinth، ولازم الاتنين يتطابقوا مع اللي عندك في اللانشر.</div>
+
+  <h2 id="fabric">2. تركيب Fabric</h2>
+  <ol>
+    <li>افتح موقع <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer">fabricmc.net</a> ونزّل الـ Installer.</li>
+    <li>شغّل الملف، وفي خانة <b>Minecraft Version</b> اختار نفس نسخة اللعبة اللي عندك.</li>
+    <li>اختار <b>Loader Version</b> (آخر واحدة عادي) واضغط <b>Install</b>.</li>
+    <li>افتح اللانشر، هتلاقي بروفايل جديد اسمه <code>fabric-loader-x.x.x</code>. اختاره والعب.</li>
+    <li>نزّل <b>Fabric API</b> من صفحته على Modrinth وحطه في مجلد <code>mods</code> — أغلب المودات مش هتشتغل من غيره.</li>
+  </ol>
+
+  <h2 id="forge">3. تركيب Forge</h2>
+  <ol>
+    <li>افتح <a href="https://files.minecraftforge.net/" target="_blank" rel="noopener noreferrer">files.minecraftforge.net</a>.</li>
+    <li>اختار نسخة اللعبة من القايمة، ونزّل <b>Installer</b>.</li>
+    <li>شغّل الملف، اختار <b>Install client</b>، واضغط OK. لازم يكون اللانشر مقفول وقتها.</li>
+    <li>افتح اللانشر واختار بروفايل <code>forge</code> واضغط Play مرة واحدة عشان يجهّز الملفات.</li>
+  </ol>
+
+  <h2 id="neoforge">4. تركيب NeoForge</h2>
+  <ol>
+    <li>افتح <a href="https://neoforged.net/" target="_blank" rel="noopener noreferrer">neoforged.net</a> ونزّل الـ Installer.</li>
+    <li>شغّله، اختار <b>Install client</b>، واضغط OK.</li>
+    <li>افتح اللانشر واختار بروفايل NeoForge.</li>
+  </ol>
+
+  <h2 id="folder">5. فين مجلد المودات (mods)؟</h2>
+  <p>داخل مجلد اللعبة <code>.minecraft</code> في مكان حسب نظام التشغيل:</p>
+  <div class="paths">
+    <div><span>ويندوز:</span> <code>%appdata%\.minecraft\mods</code></div>
+    <div><span>ماك:</span> <code>~/Library/Application Support/minecraft/mods</code></div>
+    <div><span>لينكس:</span> <code>~/.minecraft/mods</code></div>
+  </div>
+  <p>أسهل طريقة: من اللانشر اضغط <b>Open Game Directory</b> (أو <b>مجلد اللعبة</b>) وانت جواه اعمل مجلد جديد اسمه <code>mods</code> لو مش موجود.</p>
+
+  <h2 id="install">6. تركيب مود من الموقع</h2>
+  <ol>
+    <li>اضغط على المود في <a href="./">موداتي</a>، وبعدها <b>فتح صفحة المود على Modrinth</b>.</li>
+    <li>في تبويب <b>Versions</b> اختار النسخة اللي مطابقة لنسخة اللعبة واللودر بتاعك.</li>
+    <li>اضغط <b>Download</b> — هينزل ملف <code>.jar</code>.</li>
+    <li>حط الملف في مجلد <code>mods</code> من غير ما تفك ضغطه.</li>
+    <li>شغّل اللعبة بالبروفايل الصح (Fabric / Forge / NeoForge).</li>
+  </ol>
+  <div class="box">بعض المودات محتاجة مودات تانية تتركب معاها (Dependencies). بتلاقيها مكتوبة في صفحة المود على Modrinth — نزّلها بنفس الطريقة.</div>
+
+  <h2 id="shaders">7. الشيدرز (إضاءة وشكل اللعبة)</h2>
+  <ol>
+    <li>نزّل <b>Iris</b> (موجود في قسم «إضاءة وشيدرز») وحطه في <code>mods</code> — Iris هو اللي بيشغّل الشيدرز على Fabric و NeoForge.</li>
+    <li>شغّل اللعبة مرة، هتلاقي مجلد <code>shaderpacks</code> اتكوّن جنب <code>mods</code>.</li>
+    <li>نزّل الشيدر من صفحته على Modrinth، وحط ملف الـ <code>.zip</code> في <code>shaderpacks</code> من غير فك ضغط.</li>
+    <li>من جوه اللعبة: Options ← Video Settings ← Shader Packs ← اختار الشيدر.</li>
+  </ol>
+  <div class="box">لو الجهاز ضعيف، اختار شيدر مكتوب عليه إنه خفيف (زي MakeUp Ultra Fast)، أو نزّل مودات الأداء من قسم «أداء» الأول.</div>
+
+  <h2 id="packs">8. الريسورس باك (الخطوط والأشكال)</h2>
+  <ol>
+    <li>حط ملف الـ <code>.zip</code> في مجلد <code>resourcepacks</code>.</li>
+    <li>من جوه اللعبة: Options ← Resource Packs ← اضغط على الباك عشان ينقل للناحية المفعّلة.</li>
+  </ol>
+  <div class="box">الخطوط العربية (زي Arabic Font) بتتحط هنا مش في <code>mods</code> — دي أشهر غلطة بتخلي العربي يفضل مربعات.</div>
+
+  <h2 id="mistakes">9. أخطاء شائعة</h2>
+  <ul>
+    <li><b>مود Forge على Fabric أو العكس.</b> أشهر سبب للكراش. اتأكد إن اللودر اللي في اسم الملف هو نفسه اللي بتلعب بيه.</li>
+    <li><b>نسخة المود مش مطابقة لنسخة اللعبة.</b> مود لـ 1.21.1 مش هشتغل على 1.21.5.</li>
+    <li><b>نسيان المودات المساعدة.</b> زي Fabric API، أو مودات المكتبات اللي المود بيعتمد عليها.</li>
+    <li><b>فك ضغط ملفات .jar.</b> حط الملف زي ما هو.</li>
+    <li><b>تحط ملف الشيدر في mods.</b> الشيدر مكانه <code>shaderpacks</code>.</li>
+    <li><b>تحديث اللعبة ومودات قديمة معاها.</b> بعد أي تحديث، اتأكد من نسخة كل مود.</li>
+    <li><b>رام قليل.</b> من اللانشر: Installations ← عدّل البروفايل ← More Options وزوّد <code>-Xmx</code> (مثلًا <code>-Xmx4G</code>).</li>
+  </ul>
+
+  <div class="box warn"><b>قبل أي تجربة:</b> خد نسخة من مجلد <code>mods</code> ومجلد العالم (saves) في مكان تاني. لو حصل كراش، بترجّعهم في ثانية بدل ما تعيد كل حاجة.</div>
+
+  <h2>لسه فيه مشكلة؟</h2>
+  <p>لو اللعبة عملت كراش، اقرا آخر سطرين في ملف <code>logs/latest.log</code> — غالبًا بيقول اسم المود اللي سبب المشكلة. شيله وجرّب تاني.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">إعداد: <b style="color:var(--champ2)">علي أحمد</b> — كل المودات بتتحمّل من صفحاتها الرسمية على Modrinth.</div>
+</footer>
+</body>
+</html>
