@@ -1,5 +1,5 @@
 /* موداتي — service worker */
-const VERSION = "modaty-v1";
+const VERSION = "modaty-v2";
 const SHELL = [
   "./", "./index.html", "./guide.html", "./mods.json",
   "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"
