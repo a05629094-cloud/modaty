@@ -1,9 +1,10 @@
 /* موداتي — service worker */
-const VERSION = "modaty-v5";
+const VERSION = "modaty-v6";
 const SHELL = [
   "./", "./index.html", "./mods.html", "./skins.html", "./maps.html", "./packs.html",
   "./guide.html", "./mods.json", "./styles.css", "./app.js",
-  "./manifest.webmanifest", "./logo.png", "./icon-192.png", "./icon-512.png"
+  "./manifest.webmanifest", "./logo.png",
+  "./icon-192-v2.png", "./icon-512-v2.png", "./icon-512-maskable-v2.png", "./apple-touch-icon-v2.png", "./favicon-32-v2.png"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
