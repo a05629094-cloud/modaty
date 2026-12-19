@@ -101,13 +101,12 @@
   }
   function openInMinecraft(name){
     var path="/storage/emulated/0/Download/"+(name||"");
-    var uri="minecraft://?"+importArg(name)+"="+encodeURI(path);
-    window.__lastImport=uri;
+    var uri="minecraft://?"+importArg(name)+"="+encodeURIComponent(path)+"&fromtempfile=1";
     setNote("بنجرب نفتح ماين كرافت…");
     window.location.href=uri;
     setTimeout(function(){
       if(document.visibilityState==="visible"){
-        setNote("لو ماين كرافت مفتحش أو قال <b>Not a valid zip archive</b>: يبقى الملف لسه بينزل أو نزل ناقص. استنى التنزيل يخلص، وبعدين افتحه من <b>Files \u2190 Downloads</b> (من تطبيق الملفات نفسه) وماين كرافت هتظهر في القائمة. ونزّل بكروم مش SHAREit.");
+        setNote("لو ماين كرافت قالت <b>Not a valid zip archive</b>: اتأكد إن <b>Minecraft \u2190 Permissions \u2190 Files and media \u2190 Allow management of all files</b> مفعّلة، وإن <b>SHAREit</b> مش المعالج الافتراضي للنوع (Settings \u2190 Apps \u2190 SHAREit \u2190 Open by default \u2190 Clear defaults)، وبعدين افتح الملف من <b>Files \u2190 Downloads</b>.");
       }
     },1800);
   }
