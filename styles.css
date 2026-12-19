@@ -19,7 +19,7 @@ a{color:var(--champ2);text-decoration:none}
 header.head{position:sticky;top:0;z-index:30;background:rgba(8,20,38,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
 .head-in{display:flex;align-items:center;gap:10px;height:62px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--txt);flex:0 0 auto}
-.brand img{width:30px;height:30px;border-radius:50%;display:block}
+.brand img{width:32px;height:32px;border-radius:50%;display:block;background:var(--champ2);padding:3px;box-sizing:border-box}
 .brand b{color:var(--champ2)}
 .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;margin-inline-start:6px}
 .nav::-webkit-scrollbar{display:none}
