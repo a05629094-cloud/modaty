@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل التركيب — موداتي (بيدروك)</title>
+<meta name="description" content="شرح بالعربي: إزاي تحمّل أدون أو ريسورس باك أو شيدر أو عالم لماين كرافت بيدروك على الأندرويد وتفعّله، والأخطاء الشائعة.">
+<meta name="theme-color" content="#081426">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon-32-v2.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-v3.png">
+<style>
+:root{
+  --bg:#081426; --bg2:#0b1c33; --card:#102a4c; --champ:#d9c08c; --champ2:#f2e3bf;
+  --txt:#e9eff8; --muted:#93a6c2; --line:rgba(217,192,140,.18); --line2:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--txt);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(217,192,140,.10), transparent 60%),
+    radial-gradient(700px 400px at 10% 0%, rgba(63,110,180,.18), transparent 65%),
+    var(--bg);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Kufi Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased
+}
+a{color:var(--champ2)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header.head{position:sticky;top:0;z-index:20;background:rgba(8,20,38,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.head-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--txt);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:50%}
+.brand b{color:var(--champ2)}
+.head-sp{flex:1}
+.head-link{font-size:14px;color:var(--txt);opacity:.85;border:1px solid var(--line);padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
+h1{font-size:clamp(24px,5vw,32px);margin:26px 0 6px;line-height:1.35}
+.lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+h2{font-size:19px;margin:30px 0 8px;color:var(--champ2)}
+h3{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-inline-start:22px}
+li{margin-bottom:6px}
+code{background:rgba(255,255,255,.07);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:13.5px;direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace}
+.box{border:1px solid var(--line);background:rgba(217,192,140,.06);border-radius:14px;padding:14px 16px;margin:14px 0}
+.box.warn{border-color:rgba(230,140,110,.35);background:rgba(230,140,110,.07)}
+.card{border:1px solid var(--line2);background:rgba(16,42,76,.5);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h3{margin-top:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.toc a{font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--txt);text-decoration:none;opacity:.9}
+footer.site{border-top:1px solid var(--line2);margin-top:36px;padding:22px 0 34px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="./"><img src="./logo.png" alt="شعار علي أحمد"><span>مودا<b>تي</b></span></a>
+    <div class="head-sp"></div>
+    <a class="head-link" href="./">الرئيسية</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>دليل التركيب على ماين كرافت بيدروك</h1>
+  <p class="lead">كل الملفات في الموقع دي لبيدروك (Bedrock Edition) — نسخة الموبايل والويندوز، مش نسخة الجافا. من التحميل لحد ما تلعب، والأخطاء اللي بتخلي الملف ميتفعّلش.</p>
+
+  <div class="toc">
+    <a href="#kinds">أنواع الملفات</a>
+    <a href="#download">التحميل والاستيراد</a>
+    <a href="#activate">التفعيل</a>
+    <a href="#shaders">الشيدرز</a>
+    <a href="#skins">الاسكنات</a>
+    <a href="#worlds">العوالم</a>
+    <a href="#mistakes">أخطاء شائعة</a>
+  </div>
+
+  <h2 id="kinds">1. أنواع الملفات في الموقع</h2>
+  <div class="card">
+    <h3>أدون <code>.mcaddon</code> أو <code>.mcpack</code></h3>
+    <p>بيضيف حاجات جديدة للعبة: موبات، أدوات، أثاث، ميكانيكا. الأدون ساعات بيبقى ملف واحد، وساعات بتبقى قطعتين: Behavior Pack و Resource Pack — لازم الاتنين يتفعّلوا.</p>
+  </div>
+  <div class="card">
+    <h3>ريسورس باك <code>.mcpack</code></h3>
+    <p>بيغيّر الشكل: تكسشر، واجهة، خطوط، ألوان. مش بيضيف حاجات جديدة للعبة.</p>
+  </div>
+  <div class="card">
+    <h3>شيدر <code>.mcpack</code></h3>
+    <p>على بيدروك الشيدرز بتتعبّر كريسورس باك، وبتشتغل بـ Vibrant Visuals أو RenderDragon حسب الشيدر. بيتحط ويتفعّل بنفس طريقة الريسورس باك.</p>
+  </div>
+  <div class="card">
+    <h3>عالم <code>.mcworld</code></h3>
+    <p>خريطة أو عالم جاهز. بيتفتح زي أي عالم وتلعب فيه على طول.</p>
+  </div>
+
+  <h2 id="download">2. التحميل والاستيراد (أندرويد)</h2>
+  <ol>
+    <li>من <a href="./">الموقع</a> اضغط <b>تحميل</b> على المود. الزرار بينزّل الملف على طول، من غير صفحة في النص.</li>
+    <li>الملف بينزل في مجلد <b>Downloads</b> على تليفونك.</li>
+    <li>افتحه: اسحب الإشعار لتحت واضغط على الملف، أو افتح <b>مدير الملفات ← Downloads</b> واضغط عليه.</li>
+    <li>ماين كرافت هيفتح لوحده ويسألك <b>Import</b> — اضغطه.</li>
+    <li>لو ماين كرافت مفتحش لوحده: اضغط مطوّل على الملف ← <b>Open with</b> ← Minecraft.</li>
+  </ol>
+  <div class="box warn"><b>مهم:</b> ما تفكّش ضغط الملف. لو فكيت الضغط، ماين كرافت مش هيعرف يستورده.</div>
+  <div class="box"><b>زراري التحميل:</b> دوس <b>تحميل</b> الأول، وبعد ما الملف يخلص دوس <b>افتح في ماين كرافت</b> — بيبعت أمر فتح للعبة على طول. لو ماين كرافت مفتحتش، افتح الملف من <b>الإشعار</b> أو من <b>Files ← Downloads</b>. ونزّل من <b>كروم</b> مش من متصفح تطبيق زي SHAREit.</div>
+
+  <h2 id="activate">3. التفعيل جوه اللعبة</h2>
+  <h3>لو المود أدون (Behavior Pack)</h3>
+  <ol>
+    <li>افتح العالم اللي بتلعب فيه ← <b>Edit</b> (أو وأنت بتعمل عالم جديد).</li>
+    <li>روح لـ <b>Behavior Packs</b> ← <b>My Packs</b> ← اختار الأدون ← <b>Activate</b>.</li>
+    <li>كرّر نفس الحاجة في <b>Resource Packs</b> (خصوصًا لو الأدون جاي في قطعتين).</li>
+    <li>احفظ وادخل العالم.</li>
+  </ol>
+  <h3>لو ريسورس باك أو شيدر</h3>
+  <ol>
+    <li>من القائمة الرئيسية: <b>Settings ← Global Resources</b> ← فعّله لكل العوالم.</li>
+    <li>أو من جوه العالم: <b>Edit ← Resource Packs</b> لو عايزه في العالم ده بس.</li>
+  </ol>
+  <div class="box">لو المود مكتوب عليه إنه بيحتاج <b>Experimental</b> (زي بعض أدونات السكربتات)، فعّل الخيار من إعدادات العالم ← Experiments قبل ما تدخل.</div>
+
+  <h2 id="shaders">4. الشيدرز على بيدروك</h2>
+  <p>الشيدرز مش زي الجافا — مفيش Iris ولا OptiFine. الملف بيتحط كريسورس باك، وبعد ما تفعّله:</p>
+  <ul>
+    <li>لو الشيدر مبني على <b>Vibrant Visuals</b>: فعّل Vibrant Visuals من <b>Settings ← Video</b>.</li>
+    <li>لو مبني على <b>RenderDragon</b>: بيتفعّل كريسورس باك عادي، وبعض الشيدرز بتحتاج باتش منفصل (بنكتب ده في وصف المود لو محتاج).</li>
+  </ul>
+
+  <h2 id="skins">5. الاسكنات (Skin Packs)</h2>
+  <p>السكن في بيدروك بيبقى <b>باقة سكنات</b> بملف <code>.mcpack</code> جواها <code>skins.json</code> وملفات الصور، مش صورة واحدة. عشان كده أي «سكن» بيتحمّل هنا بيفتح في اللعبة ويستورد نفسه.</p>
+  <ol>
+    <li>اضغط <b>تحميل</b> على الباقة، وافتح ملف <code>.mcpack</code>.</li>
+    <li>ماين كرافت بيستوردها ويقولك إن الباقة اتضافت.</li>
+    <li>من اللعبة: <b>Profile ← Skins</b> (أو Dressing Room) ← <b>Owned</b> ← اختار السكن.</li>
+  </ol>
+  <div class="box warn"><b>خد بالك:</b> في حاجات مكتوب عليها «4D» أو «5D» سكنات — دي مش باقات سكنات، دي أدونات بتستخدم سكربتات وبتتفعّل زي أي أدون من إعدادات العالم. عشان كده مش بنحطها في صفحة الاسكنات.</div>
+
+  <h2 id="worlds">6. العوالم والخرايط</h2>
+  <ol>
+    <li>اضغط <b>تحميل</b> على العالم، وافتح ملف <code>.mcworld</code>.</li>
+    <li>ماين كرافت بيستورده ويظهر في قائمة <b>Worlds</b>.</li>
+    <li>لو العالم معاه أدون أو باك جوه، هيتفعّل معاه تلقائيًا في أغلب الحالات.</li>
+  </ol>
+
+  <h2 id="mistakes">7. أخطاء شائعة</h2>
+  <ul>
+    <li><b>فك ضغط الملف.</b> أشهر غلطة. سيبه زي ما نزل.</li>
+    <li><b>نسخة اللعبة أقدم من المود.</b> كل مود في الموقع مكتوب عليه نسخة بيدروك اللي اتعمل عليها (زي 26.70). حدّث اللعبة من المتجر لو نسختك أقدم.</li>
+    <li><b>نسيان تفعيل الـ Behavior Pack.</b> لو فعّلت الريسورس باك بس، الأدون مش هيشتغل.</li>
+    <li><b>الملف مش بيتفتح في ماين كرافت.</b> من مدير الملفات: Open with ← Minecraft، أو اتأكد إن اللعبة متثبتة ومش متعطلة.</li>
+    <li><b>مساحة تخزين قليلة.</b> بعض العوالم بتعدّي 100 ميجا.</li>
+    <li><b>الاستيراد نجح بس مفيش حاجة جديدة.</b> يبقى المود محتاج تفعيل من إعدادات العالم، أو محتاج Experiments.</li>
+    <li><b>الشيدر مش شغال.</b> اتأكد إنك فعّلته من Global Resources، وإن Vibrant Visuals شغال لو الشيدر بيحتاجه.</li>
+  </ul>
+
+  <div class="box warn"><b>قبل ما تفعّل أدونات على عالم قديم:</b> خد نسخة من العالم (Copy World) الأول. بعض الأدونات بتغيّر في العالم ومش بترجع.</div>
+
+  <h2>ملاحظة عن الملفات</h2>
+  <p>كل مود في الموقع ملفه بيتحمّل من الـ CDN الرسمي لـ CurseForge، وكل ملف اتفتح واتفحص (ملف سليم، وفيه manifest صالح، ونسخته متوافقة) قبل ما يتحط هنا. مفيش ملفات مرفوعة على الموقع نفسه.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">صانع التطبيق: <b style="color:var(--champ2)">علي أحمد</b> — موداتي، كتالوج عربي لمودات ماين كرافت بيدروك.</div>
+</footer>
+</body>
+</html>
