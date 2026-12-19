@@ -3,8 +3,7 @@ const VERSION = "modaty-v5";
 const SHELL = [
   "./", "./index.html", "./mods.html", "./skins.html", "./maps.html", "./packs.html",
   "./guide.html", "./mods.json", "./styles.css", "./app.js",
-  "./manifest.webmanifest", "./logo.png", "./icon-192.png", "./icon-512.png",
-  "./icon-512-maskable.png", "./apple-touch-icon.png", "./favicon-32.png"
+  "./manifest.webmanifest", "./logo.png", "./icon-192.png", "./icon-512.png"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

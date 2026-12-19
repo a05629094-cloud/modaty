@@ -78,6 +78,30 @@
     var ab=document.getElementById("arabicBtn");
     if(ab) ab.setAttribute("aria-pressed",state.arabic);
   }
+  function installItem(url, name, btn){
+    var note=document.getElementById("installNote");
+    function explain(msg){ if(note){ note.hidden=false; note.innerHTML=msg; } }
+    if(btn){ btn.disabled=true; btn.textContent="بنجهّز الملف…"; }
+    var done=function(){ if(btn){ btn.disabled=false; btn.textContent="ثبّت في ماين كرافت"; } };
+    if(navigator.canShare && navigator.share){
+      fetch(url).then(function(r){ if(!r.ok) throw new Error("bad"); return r.blob(); }).then(function(blob){
+        var f=new File([blob], name||"pack.mcpack", {type:"application/octet-stream"});
+        if(!navigator.canShare({files:[f]})) throw new Error("nofiles");
+        return navigator.share({files:[f], title:name||"موداتي"});
+      }).then(function(){
+        done();
+        explain("<b>تم.</b> اختار <b>Minecraft</b> من قائمة المشاركة وهيفتح ويستورد الملف.");
+      }).catch(function(){
+        done();
+        window.location.href=url;
+        explain("<b>الملف بينزل دلوقتي.</b> أول ما يخلص: افتحه من <b>الإشعار</b> اللي تحت، أو من تطبيق <b>Files ← Downloads</b>، واختار <b>Minecraft</b>. لو مش لاقي ماين كرافت في القائمة: اضغط <b>Open with</b> واختاره من هناك.");
+      });
+    } else {
+      window.location.href=url;
+      done();
+      explain("<b>الملف بينزل دلوقتي.</b> افتحه من <b>الإشعار</b> أو من <b>Files ← Downloads</b> واختار <b>Minecraft</b>.");
+    }
+  }
   function openMod(slug){
     var m=null; for(var i=0;i<ALL.length;i++) if(ALL[i].slug===slug) m=ALL[i];
     if(!m) return;
@@ -95,14 +119,18 @@
       +'<dt>التحميلات</dt><dd>'+esc(fmtDownloads(m.downloads)||"—")+'</dd>'
       +'<dt>اسم الملف</dt><dd style="direction:ltr;text-align:right;word-break:break-all">'+esc(m.file)+'</dd></dl>'
       +'<div class="note"><b>طريقة التركيب:</b> '+(INSTALL[m.typeKey]||INSTALL.addon)+' <a href="./guide.html">دليل التركيب كامل</a></div>'
-      +'<div class="actions"><a class="get" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">تحميل الملف</a>'
+      +'<div class="actions"><button class="get" id="installBtn2" data-url="'+esc(m.url)+'" data-name="'+esc(m.file)+'">ثبّت في ماين كرافت</button>'
+      +'<a class="alt" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">تحميل عادي</a>'
       +'<a class="alt" href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>'
-      +'<button class="alt" id="closeBtn2">رجوع</button></div></div>';
+      +'<button class="alt" id="closeBtn2">رجوع</button></div>'
+      +'<div class="note" id="installNote" hidden></div></div>';
     document.getElementById("overlay").classList.add("open");
     document.body.style.overflow="hidden";
     try{history.replaceState(null,"","#"+m.slug);}catch(e){}
     document.getElementById("closeBtn").onclick=closeMod;
     document.getElementById("closeBtn2").onclick=closeMod;
+    var ib2=document.getElementById("installBtn2");
+    if(ib2) ib2.onclick=function(){ installItem(ib2.getAttribute("data-url"), ib2.getAttribute("data-name"), ib2); };
   }
   function closeMod(){
     document.getElementById("overlay").classList.remove("open");
