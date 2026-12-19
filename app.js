@@ -95,9 +95,29 @@
     var note=document.getElementById("installNote");
     if(note){ note.hidden=false; note.innerHTML=html; }
   }
-  function downloadItem(url){
-    setNote("<b>الملف بينزل.</b> استنى لحد ما يخلص، وبعدين دوس <b>افتح في ماين كرافت</b>.");
+  var autoTimer=null, autoLeft=0;
+  function cancelAuto(){
+    if(autoTimer){ clearInterval(autoTimer); autoTimer=null; }
+    setNote("<b>الملف بينزل.</b> أول ما يخلص دوس <b>افتح في ماين كرافت</b>.");
+  }
+  function autoOpen(name, sizeMB){
+    var secs=Math.round(Math.min(45, Math.max(12, 10+(Number(sizeMB)||5)*0.8)));
+    autoLeft=secs;
+    function paint(){
+      setNote("<b>الملف بينزل.</b> هيفتح ماين كرافت لوحده بعد "+autoLeft+" ثانية <button class=\"alt\" id=\"cancelAuto\" style=\"padding:4px 10px;font-size:13px\">إلغاء</button>");
+      var c=document.getElementById("cancelAuto");
+      if(c) c.onclick=cancelAuto;
+    }
+    paint();
+    autoTimer=setInterval(function(){
+      autoLeft--;
+      if(autoLeft<=0){ clearInterval(autoTimer); autoTimer=null; openInMinecraft(name); return; }
+      paint();
+    },1000);
+  }
+  function downloadItem(url, name, sizeMB){
     window.location.href=url;
+    autoOpen(name, sizeMB);
   }
   function openInMinecraft(name){
     var path="/storage/emulated/0/Download/"+(name||"");
@@ -127,7 +147,7 @@
       +'<dt>التحميلات</dt><dd>'+esc(fmtDownloads(m.downloads)||"—")+'</dd>'
       +'<dt>اسم الملف</dt><dd style="direction:ltr;text-align:right;word-break:break-all">'+esc(m.file)+'</dd></dl>'
       +'<div class="note"><b>طريقة التركيب:</b> '+(INSTALL[m.typeKey]||INSTALL.addon)+' <a href="./guide.html">دليل التركيب كامل</a></div>'
-      +'<div class="note" id="hintLine">نزّل الملف الأول، وبعد ما يخلص دوس <b>افتح في ماين كرافت</b>.</div>'
+      +'<div class="note" id="hintLine">دوس <b>تحميل</b>، وماين كرافت هيفتح لوحده بعد ما الملف ينزل.</div>'
       +'<div class="actions"><button class="get" id="dlBtn2">تحميل</button>'
       +'<button class="get" id="openBtn2">افتح في ماين كرافت</button>'
       +'<a class="alt" href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>'
@@ -141,7 +161,7 @@
     var hl=document.getElementById("hintLine");
     if(hl && inAppBrowser()) hl.innerHTML="أنت فاتح الصفحة من متصفح جوّه تطبيق. افتحها في <b>كروم</b> عشان التنزيل يشتغل صح.";
     var dl=document.getElementById("dlBtn2");
-    if(dl) dl.onclick=function(){ downloadItem(m.url); };
+    if(dl) dl.onclick=function(){ downloadItem(m.url, m.file, m.size); };
     var ob=document.getElementById("openBtn2");
     if(ob) ob.onclick=function(){ openInMinecraft(m.file); };
   }
