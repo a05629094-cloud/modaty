@@ -565,6 +565,13 @@
   function compatHTML(m){
     return '<div class="note compat" id="compatBox" data-slug="'+esc(m.slug)+'">'+compatInner(m)+'</div>';
   }
+  function shortWhy(a,b){
+    var fa=family(a),fb=family(b);
+    if(fa==="addon"&&fb==="addon") return "أدون تاني — بيضيف حاجة مختلفة";
+    if(fa==="pack"&&fb==="pack") return "باك تاني — ممكن يغطّي عليه لو بيغيّر نفس الحاجة";
+    if(fa!==fb) return "نوع مختلف — مفيش تعارض";
+    return "متوافق";
+  }
   function compatInner(m){
     var cand=ALL.filter(function(o){return o.slug!==m.slug&&(o.cat===m.cat||family(o)===family(m));});
     var c=compatWith(m,cand);
@@ -573,12 +580,11 @@
     if(!pick.length){
       h+='<p class="small">مفيش مودات تانية في نفس القسم دلوقتي. أي مود من نوع مختلف (شيدر + باك + أدون) عادةً بيشتغل مع بعض.</p>';
     } else {
-      h+='<p class="small">دول من نفس القسم ونوعهم ما بيتعارضش معاه:</p><ul class="compat-list">'
+      h+='<p class="small">دول من نفس القسم ومفيش بينهم تعارض في النوع — دوس <b>+ للطقم</b> تجمعهم مع بعض:</p><ul class="compat-list">'
         +pick.map(function(o){
-          var v=pairVerdict(m,o);
           return '<li><button class="mini-b open-mini" data-open="'+esc(o.slug)+'">'+esc(o.name)+'</button>'
-            +'<span class="cwhy">'+esc(v.why)+'</span>'
-            +'<button class="mini-b'+(inBundle(o.slug)?" on":"")+'" data-addbundle="'+esc(o.slug)+'">'+(inBundle(o.slug)?"✓ في طقمك":"+ للطقم")+'</button></li>';
+            +'<button class="mini-b'+(inBundle(o.slug)?" on":"")+'" data-addbundle="'+esc(o.slug)+'">'+(inBundle(o.slug)?"✓ في طقمك":"+ للطقم")+'</button>'
+            +'<span class="cwhy">'+esc(shortWhy(m,o))+'</span></li>';
         }).join("")+'</ul>';
     }
     if(c.bad.length){
