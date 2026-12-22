@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>موداتي — مودات ماين كرافت بيدروك بالعربي</title>
+<meta name="description" content="كتالوج عربي لمودات ماين كرافت بيدروك: أدونات، اسكنات، مابات، ريسورس باك وشيدرز بتحميل مباشر.">
+<meta name="theme-color" content="#081426">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="/modaty/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/modaty/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/modaty/icon-96.png">
+<link rel="icon" type="image/png" sizes="144x144" href="/modaty/icon-144.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/modaty/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=10">
+</head>
+<body data-page="home">
+<div class="offline" id="offline">انت أوفلاين — بتشوف النسخة المحفوظة على جهازك.</div>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="./"><img src="./logo.png" alt="شعار علي أحمد"><span>مودا<b>تي</b></span></a>
+    <nav class="nav">
+      <a href="./mods.html">مودات</a>
+      <a href="./skins.html">اسكنات</a>
+      <a href="./maps.html">مابات</a>
+      <a href="./packs.html">ريسورس باك</a>
+      <a href="./guide.html">دليل التركيب</a>
+    </nav>
+    <button class="btn-install" id="installBtn">ثبّت</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>مودات ماين كرافت <span>بيدروك</span> بالعربي</h1>
+    <p>أدونات واسكنات ومابات وريسورس باك وشيدرز — كلها بشرح عربي ونسخة بيدروك اللي كل ملف اتعمل عليها. التحميل ملف مباشر بيفتح في ماين كرافت.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section class="latest" id="latest" hidden>
+    <div class="latest-head"><h2>أحدث المودات</h2><span>مرتّبة من الأحدث للأقدم</span></div>
+    <div class="latest-strip" id="latestStrip"></div>
+  </section>
+  <div class="homebar">
+    <div class="favbar" id="favbar"></div>
+    <div class="fgroup"><span class="flabel">الترتيب</span>
+      <select class="fsel" id="sort" aria-label="الترتيب">
+        <option value="dl">الأكثر تحميلًا</option>
+        <option value="new">الأحدث</option>
+        <option value="az">الاسم</option>
+      </select>
+    </div>
+  </div>
+  <div class="entries" id="entries"></div>
+  <h2 class="sec">الأكثر تحميلًا</h2>
+  <div id="grid" aria-live="polite"></div>
+  <div class="empty" id="empty" hidden>مفيش حاجة بالشروط دي. جرّب تشيل فلتر.</div>
+</main>
+<footer class="site">
+  <div class="wrap row">
+    <div>صانع التطبيق: <b>علي أحمد</b></div>
+    <div>كل ملف بيتحمّل من الـ CDN الرسمي لـ <b>CurseForge</b> — مفيش رفع ولا إعادة استضافة.</div>
+  </div>
+  <div class="wrap row" style="margin-top:8px;justify-content:center">
+    <div>جرّب كمان <a href="https://a05629094-cloud.github.io/wird/" style="color:var(--champ2)">وِرد: مصحف وسبحة وأذكار ومواقيت الصلاة</a></div>
+  </div>
+</footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+<script src="./app.js?v=10"></script>
+<script src="./migrate-banner.js?v=1" defer></script>
+</body>
+</html>
