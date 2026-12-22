@@ -183,6 +183,7 @@ footer.site b{color:var(--champ2)}
 .verflow i{font-style:normal;color:var(--muted);margin:0 3px}
 
 /* ===== طقمك ===== */
+.bundlebar[hidden]{display:none}
 .bundlebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 12px;border-radius:13px;
   border:1px solid var(--line);background:rgba(16,42,76,.75);font-size:13px}
 .bundlebar .bb-count{color:#e9eff8}
