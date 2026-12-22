@@ -9,7 +9,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon-32-v2.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-v3.png">
-<link rel="stylesheet" href="./styles.css?v=8">
+<link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body data-page="home">
 <div class="offline" id="offline">انت أوفلاين — بتشوف النسخة المحفوظة على جهازك.</div>
@@ -36,7 +36,16 @@
     <div class="latest-head"><h2>أحدث المودات</h2><span>مرتّبة من الأحدث للأقدم</span></div>
     <div class="latest-strip" id="latestStrip"></div>
   </section>
-  <div class="favbar" id="favbar"></div>
+  <div class="homebar">
+    <div class="favbar" id="favbar"></div>
+    <div class="fgroup"><span class="flabel">الترتيب</span>
+      <select class="fsel" id="sort" aria-label="الترتيب">
+        <option value="dl">الأكثر تحميلًا</option>
+        <option value="new">الأحدث</option>
+        <option value="az">الاسم</option>
+      </select>
+    </div>
+  </div>
   <div class="entries" id="entries"></div>
   <h2 class="sec">الأكثر تحميلًا</h2>
   <div id="grid" aria-live="polite"></div>
@@ -52,6 +61,6 @@
   </div>
 </footer>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
-<script src="./app.js?v=8"></script>
+<script src="./app.js?v=9"></script>
 </body>
 </html>

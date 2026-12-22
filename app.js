@@ -13,6 +13,26 @@
     world:"اضغط <b>تحميل</b> وافتح الملف، ماين كرافت هيستورد العالم وهيظهر في قائمة <b>Worlds</b>.",
     skin:"اضغط <b>تحميل</b> وافتح الملف، ماين كرافت هيستورد باقة السكنات. بعدها من <b>Profile ← Skins</b> اختار السكن اللي تحبه."
   };
+  var STEPS={
+    addon:["نزّل الملف من زر <b>تحميل</b>.",
+           "لما التنزيل يخلص، افتحه من الإشعار أو من <b>Files ← Downloads</b>.",
+           "ماين كرافت هيفتح لوحده ويقول <b>Import</b> — دوس عليه.",
+           "ادخل العالم: <b>Edit World ← Behavior Packs</b> و<b>Resource Packs</b> وفعّل المود.",
+           "لو المود محتاج أدون تاني، نزّله وفعّله الأول قبل ما تلعب."],
+    pack:["نزّل الملف من زر <b>تحميل</b>.",
+          "افتحه من التنزيلات — ماين كرافت هيستورده.",
+          "من جوه اللعبة: <b>Settings ← Global Resources</b> وفعّله (أو من إعدادات العالم)."],
+    shader:["نزّل ملف الشيدر من زر <b>تحميل</b>.",
+            "افتحه واستورده — الشيدرز على بيدروك بتتعبّر <b>Resource Pack</b>.",
+            "من جوه اللعبة: <b>Settings ← Global Resources</b> وفعّله.",
+            "لو Vibrant Visuals مقفول، فعّله من إعدادات الفيديو عشان الشيدر يبان."],
+    world:["نزّل ملف العالم (.mcworld) من زر <b>تحميل</b>.",
+           "افتحه — ماين كرافت هيستورد العالم.",
+           "من قائمة <b>Worlds</b> اختار العالم والعب."],
+    skin:["نزّل ملف باقة السكنات من زر <b>تحميل</b>.",
+          "افتحه — ماين كرافت هيستورد الباقة.",
+          "من <b>Profile ← Skins</b> اختار السكن اللي تحبه."]
+  };
   var state={q:"",cat:"الكل",ver:"",arabic:false,sort:"dl",favsOnly:false};
   var ALL=[], grid=document.getElementById("grid");
 
@@ -203,7 +223,7 @@
       +'<dt>آخر تحديث</dt><dd>'+esc(fmtDate(m.updated))+'</dd>'
       +'<dt>التحميلات</dt><dd>'+esc(fmtDownloads(m.downloads)||"—")+'</dd>'
       +'<dt>اسم الملف</dt><dd style="direction:ltr;text-align:right;word-break:break-all">'+esc(m.file)+'</dd></dl>'
-      +'<div class="note"><b>طريقة التركيب:</b> '+(INSTALL[m.typeKey]||INSTALL.addon)+' <a href="./guide.html">دليل التركيب كامل</a> · <a href="./install.html">تركيب يدوي</a></div>'
+      +'<div class="note"><b>خطوات التثبيت:</b><ol class="steps">'+(STEPS[m.typeKey]||STEPS.addon).map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol><a href="./guide.html">دليل التركيب كامل</a> · <a href="./install.html">تركيب يدوي</a></div>'
       +'<div class="note" id="hintLine">دوس <b>تحميل</b>، وبعد ما التنزيل يخلص دوس <b>افتح في ماين كرافت</b>.</div>'
       +'<div class="actions"><button class="get" id="dlBtn2">تحميل</button>'
       +'<button class="get" id="openBtn2">افتح في ماين كرافت</button>'

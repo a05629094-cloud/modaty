@@ -138,3 +138,10 @@ footer.site b{color:var(--champ2)}
 .latest-card .lbody span{font-size:11px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbadge.newb{background:var(--champ);border-color:var(--champ);color:#0a1830}
 @media(min-width:700px){.latest-card{width:170px}}
+
+/* ===== شريط الترتيب في الرئيسية + خطوات التثبيت ===== */
+.homebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.homebar .favbar{margin:0}
+.steps{margin:9px 0 10px;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.65}
+.steps li{padding-inline-start:2px}
+.steps li::marker{color:var(--champ);font-weight:800}
