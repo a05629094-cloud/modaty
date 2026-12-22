@@ -1,5 +1,5 @@
 /* موداتي — service worker */
-const VERSION = "modaty-v12";
+const VERSION = "modaty-v13";
 const SHELL = [
   "./", "./index.html", "./mods.html", "./skins.html", "./maps.html", "./packs.html",
   "./guide.html", "./mods.json", "./styles.css", "./app.js",

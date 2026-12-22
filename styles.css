@@ -145,3 +145,13 @@ footer.site b{color:var(--champ2)}
 .steps{margin:9px 0 10px;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.65}
 .steps li{padding-inline-start:2px}
 .steps li::marker{color:var(--champ);font-weight:800}
+
+/* ===== التقييم بالنجوم ===== */
+.rate{display:inline-flex;align-items:center;gap:0;vertical-align:middle}
+.rate .star{background:none;border:0;padding:0 1px;font-size:13px;line-height:1;color:#3d5375;cursor:pointer;font-family:inherit}
+.rate .star.on{color:var(--champ)}
+.rate .star:hover{color:var(--champ2)}
+.rate .rnum{font-size:11px;color:var(--champ2);font-weight:800;margin-inline-start:3px}
+.rate.big .star{font-size:23px;padding:0 2px}
+.ratebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ratebox .rtext{font-size:12.5px;color:var(--muted)}

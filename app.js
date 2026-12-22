@@ -43,6 +43,31 @@
   var FAVS=(function(){try{var a=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}})();
   var HEART='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.7c-.3 0-.6-.1-.8-.3C7.1 17 3 13.5 3 9.4 3 6.5 5.2 4.3 8 4.3c1.6 0 3.1.7 4 1.9 1-1.2 2.4-1.9 4-1.9 2.8 0 5 2.2 5 5.1 0 4.1-4.1 7.6-8.2 11-.2.2-.5.3-.8.3z"/></svg>';
   function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(FAVS));}catch(e){}}
+  /* ===== التقييم بالنجوم: محفوظ على الجهاز ===== */
+  var RAT_KEY="modaty_ratings_v1";
+  var RATINGS=(function(){try{var o=JSON.parse(localStorage.getItem(RAT_KEY)||"{}");return (o&&typeof o==="object"&&!Array.isArray(o))?o:{};}catch(e){return {};}})();
+  function saveRatings(){try{localStorage.setItem(RAT_KEY,JSON.stringify(RATINGS));}catch(e){}}
+  function myRating(slug){var v=RATINGS[slug];return (typeof v==="number"&&v>=1&&v<=5)?v:0;}
+  function starsHTML(slug,cls){
+    var r=myRating(slug),out="";
+    for(var i=1;i<=5;i++){
+      out+='<button class="star'+(i<=r?" on":"")+'" data-rate="'+esc(slug)+'" data-star="'+i+'" aria-label="'+i+' من 5" title="'+i+' من 5">★</button>';
+    }
+    return '<span class="rate'+(cls?" "+cls:"")+'" role="group" aria-label="تقييم المود">'+out
+      +(r?'<b class="rnum">'+r+'.0</b>':"")+'</span>';
+  }
+  function rateBoxInner(slug){
+    var r=myRating(slug);
+    return '<b>تقييمك للمود:</b> '+starsHTML(slug,"big")
+      +'<span class="rtext">'+(r?("تقييمك "+r+" من 5 — دوس على نجمة تانية تغيّره"):"لسه مقيّمتهوش — دوس على النجمة")+'</span>';
+  }
+  function setRating(slug,n){
+    if(myRating(slug)===n) delete RATINGS[slug]; else RATINGS[slug]=n;
+    saveRatings();
+    render();
+    var box=document.getElementById("rateBox");
+    if(box&&box.getAttribute("data-slug")===slug) box.innerHTML=rateBoxInner(slug);
+  }
   function isFav(slug){return FAVS.indexOf(slug)!==-1;}
   function favLabel(slug){return isFav(slug)?"شيل من المفضلة":"أضف للمفضلة";}
   function favBtnHTML(slug){return isFav(slug)?(HEART+" في المفضلة"):"+ أضف للمفضلة";}
@@ -96,7 +121,7 @@
       +'<div class="thumb'+(square?' square':'')+'">'+img+'<span class="tbadge">'+esc(m.type)+'</span>'
       +'<button class="fav'+(isFav(m.slug)?' on':'')+'" data-fav="'+esc(m.slug)+'" aria-pressed="'+(isFav(m.slug)?'true':'false')+'" aria-label="'+favLabel(m.slug)+'" title="'+favLabel(m.slug)+'">'+HEART+'</button></div>'
       +'<div class="cbody"><h3 class="cname">'+esc(m.name)+'</h3><p class="cdesc">'+esc(m.desc)+'</p>'
-      +'<div class="meta"><span class="tag ver">'+esc(m.ver)+'</span><span class="tag">'+esc(m.size)+' ميجا</span></div>'
+      +'<div class="meta"><span class="tag ver">'+esc(m.ver)+'</span><span class="tag">'+esc(m.size)+' ميجا</span>'+starsHTML(m.slug)+'</div>'
       +'<div class="cfoot"><span class="dl">تحميل <b>'+esc(fmtDownloads(m.downloads))+'</b></span>'
       +'<a class="get" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">تحميل</a></div></div></div>';
   }
@@ -224,6 +249,7 @@
       +'<dt>التحميلات</dt><dd>'+esc(fmtDownloads(m.downloads)||"—")+'</dd>'
       +'<dt>اسم الملف</dt><dd style="direction:ltr;text-align:right;word-break:break-all">'+esc(m.file)+'</dd></dl>'
       +'<div class="note"><b>خطوات التثبيت:</b><ol class="steps">'+(STEPS[m.typeKey]||STEPS.addon).map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol><a href="./guide.html">دليل التركيب كامل</a> · <a href="./install.html">تركيب يدوي</a></div>'
+      +'<div class="note ratebox" id="rateBox" data-slug="'+esc(m.slug)+'">'+rateBoxInner(m.slug)+'</div>'
       +'<div class="note" id="hintLine">دوس <b>تحميل</b>، وبعد ما التنزيل يخلص دوس <b>افتح في ماين كرافت</b>.</div>'
       +'<div class="actions"><button class="get" id="dlBtn2">تحميل</button>'
       +'<button class="get" id="openBtn2">افتح في ماين كرافت</button>'
@@ -252,6 +278,8 @@
   }
   document.addEventListener("click",function(e){
     if(e.target.closest&&e.target.closest(".get")) return;
+    var st=e.target.closest?e.target.closest(".star"):null;
+    if(st){ e.preventDefault(); e.stopPropagation(); setRating(st.getAttribute("data-rate"), parseInt(st.getAttribute("data-star"),10)); return; }
     var fbt=e.target.closest?e.target.closest(".fav"):null;
     if(fbt){ e.preventDefault(); e.stopPropagation(); toggleFav(fbt.getAttribute("data-fav")); return; }
     var fch=e.target.closest?e.target.closest(".chip.fav-chip"):null;
