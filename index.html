@@ -9,7 +9,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon-32-v2.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-v3.png">
-<link rel="stylesheet" href="./styles.css?v=6">
+<link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body data-page="home">
 <div class="offline" id="offline">انت أوفلاين — بتشوف النسخة المحفوظة على جهازك.</div>
@@ -32,9 +32,13 @@
     <p>أدونات واسكنات ومابات وريسورس باك وشيدرز — كلها بشرح عربي ونسخة بيدروك اللي كل ملف اتعمل عليها. التحميل ملف مباشر بيفتح في ماين كرافت.</p>
     <div class="stats" id="stats"></div>
   </section>
+  <section class="latest" id="latest" hidden>
+    <div class="latest-head"><h2>أحدث المودات</h2><span>مرتّبة من الأحدث للأقدم</span></div>
+    <div class="latest-strip" id="latestStrip"></div>
+  </section>
   <div class="favbar" id="favbar"></div>
   <div class="entries" id="entries"></div>
-  <h2 class="sec">أحدث الإضافات</h2>
+  <h2 class="sec">الأكثر تحميلًا</h2>
   <div id="grid" aria-live="polite"></div>
   <div class="empty" id="empty" hidden>مفيش حاجة بالشروط دي. جرّب تشيل فلتر.</div>
 </main>
@@ -48,6 +52,6 @@
   </div>
 </footer>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
-<script src="./app.js?v=6"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>

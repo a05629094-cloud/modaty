@@ -17,6 +17,8 @@
   var ALL=[], grid=document.getElementById("grid");
 
   /* ===== المفضلة: محفوظة على الجهاز في localStorage ===== */
+  var LATEST=[];
+  var NEW_CUTOFF=(function(){try{return new Date(Date.now()-30*864e5).toISOString().slice(0,10);}catch(e){return "2026-01-01";}})();
   var FAV_KEY="modaty_favs_v1";
   var FAVS=(function(){try{var a=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}})();
   var HEART='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.7c-.3 0-.6-.1-.8-.3C7.1 17 3 13.5 3 9.4 3 6.5 5.2 4.3 8 4.3c1.6 0 3.1.7 4 1.9 1-1.2 2.4-1.9 4-1.9 2.8 0 5 2.2 5 5.1 0 4.1-4.1 7.6-8.2 11-.2.2-.5.3-.8.3z"/></svg>';
@@ -77,11 +79,30 @@
       +'<div class="cfoot"><span class="dl">تحميل <b>'+esc(fmtDownloads(m.downloads))+'</b></span>'
       +'<a class="get" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">تحميل</a></div></div></div>';
   }
+  function latestCard(m){
+    var square=(m.typeKey==="pack"||m.typeKey==="shader"||m.typeKey==="skin");
+    var img=m.img?('<img loading="lazy" decoding="async" src="'+esc(m.img)+'" alt="'+esc(m.name)+'" onerror="this.style.display=\'none\'">'):"";
+    var isNew=(m.updated||"")>=NEW_CUTOFF;
+    return '<div class="card latest-card" data-slug="'+esc(m.slug)+'" role="button" tabindex="0" aria-label="'+esc(m.name)+'">'
+      +'<div class="thumb'+(square?' square':'')+'">'+img
+      +(isNew?'<span class="tbadge newb">جديد</span>':'<span class="tbadge">'+esc(m.type)+'</span>')+'</div>'
+      +'<div class="lbody"><b>'+esc(m.name)+'</b><span>'+esc(m.type)+' · '+esc(m.ver)+'</span></div></div>';
+  }
+  function buildLatest(){
+    var sec=document.getElementById("latest"), strip=document.getElementById("latestStrip");
+    if(!sec||!strip) return;
+    var newest=ALL.slice().sort(function(a,b){return (b.updated||"").localeCompare(a.updated||"");}).slice(0,8);
+    LATEST=newest.map(function(m){return m.slug;});
+    strip.innerHTML=newest.map(latestCard).join("");
+    sec.hidden=false;
+  }
   function render(){
     var q=norm(state.q);
     var base=state.favsOnly?ALL.filter(function(m){return isFav(m.slug);}):pageItems();
     var list=sorted(base.filter(function(m){return (state.favsOnly||passes(m))&&searchHit(m,q);}));
-    if(PAGE==="home"&&!state.favsOnly) list=list.slice(0,12);
+    if(PAGE==="home"&&!state.favsOnly){
+      list=list.filter(function(m){return LATEST.indexOf(m.slug)===-1;}).slice(0,12);
+    }
     grid.innerHTML=list.map(cardHTML).join("");
     var em=document.getElementById("empty");
     if(em){
@@ -260,7 +281,7 @@
       }).join("");
       var st=document.getElementById("stats");
       if(st) st.innerHTML='<span class="stat">'+ALL.length+' عنصر</span><span class="stat">4 أقسام</span><span class="stat">كل ملف اتفتح واتفحص</span>';
-      state.sort="new";
+      buildLatest();
     }
     buildControls(); render();
     var h=location.hash.replace("#","");
