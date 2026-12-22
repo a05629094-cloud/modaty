@@ -40,6 +40,7 @@
   function syncFilterUI(){
     [].forEach.call(document.querySelectorAll(".chip[data-cat]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===state.cat);});
     [].forEach.call(document.querySelectorAll(".fchip[data-ver]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-ver")===state.ver);});
+    var vsel=document.getElementById("verSel"); if(vsel) vsel.value=state.ver;
     var ab=document.getElementById("arabicBtn"); if(ab) ab.setAttribute("aria-pressed",state.arabic);
   }
 
@@ -129,11 +130,19 @@
         return '<button class="chip" data-cat="'+esc(p[0])+'" aria-pressed="'+(p[0]===state.cat)+'">'+esc(p[0])+' <small>'+p[1]+'</small></button>';
       }).join("");
     }
+    var uniq={}; items.forEach(function(m){if(m.ver)uniq[m.ver]=1;});
+    var vs=Object.keys(uniq).sort(function(a,b){var pa=a.split(".").map(Number),pb=b.split(".").map(Number);for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=pa[i]||0,y=pb[i]||0;if(x!==y)return y-x;}return 0;});
+    var vsel=document.getElementById("verSel");
+    if(vsel){
+      var vcount={}; items.forEach(function(m){if(m.ver)vcount[m.ver]=(vcount[m.ver]||0)+1;});
+      vsel.innerHTML='<option value="">كل الإصدارات</option>'+vs.map(function(v){
+        return '<option value="'+esc(v)+'">'+esc(v)+' ('+(vcount[v]||0)+')</option>';
+      }).join("");
+      vsel.value=state.ver;
+    }
     var vw=document.getElementById("vers");
     if(vw){
-      var uniq={}; items.forEach(function(m){if(m.ver)uniq[m.ver]=1;});
-      var vs=Object.keys(uniq).sort(function(a,b){var pa=a.split(".").map(Number),pb=b.split(".").map(Number);for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=pa[i]||0,y=pb[i]||0;if(x!==y)return y-x;}return 0;});
-      vw.innerHTML='<span class="flabel">نسخة بيدروك</span><button class="fchip" data-ver="" aria-pressed="true">الكل</button>'
+      vw.innerHTML='<span class="flabel">إصدار ماين كرافت</span><button class="fchip" data-ver="" aria-pressed="true">الكل</button>'
         +vs.map(function(v){return '<button class="fchip" data-ver="'+esc(v)+'" aria-pressed="false">'+esc(v)+'</button>';}).join("");
     }
     var ab=document.getElementById("arabicBtn");
@@ -263,6 +272,13 @@
   if(qEl) qEl.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){state.q=qEl.value;render();},120);});
   var so=document.getElementById("sort");
   if(so) so.addEventListener("change",function(e){state.sort=e.target.value;render();});
+  var vselEl=document.getElementById("verSel");
+  if(vselEl) vselEl.addEventListener("change",function(e){
+    state.ver=e.target.value;
+    state.favsOnly=false;
+    syncFilterUI();
+    render();
+  });
   function setOnline(){var o=document.getElementById("offline");if(o)o.classList.toggle("show",!navigator.onLine);}
   window.addEventListener("online",setOnline);window.addEventListener("offline",setOnline);setOnline();
   var installPrompt=null;
