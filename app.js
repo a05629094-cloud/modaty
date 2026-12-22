@@ -13,8 +13,33 @@
     world:"اضغط <b>تحميل</b> وافتح الملف، ماين كرافت هيستورد العالم وهيظهر في قائمة <b>Worlds</b>.",
     skin:"اضغط <b>تحميل</b> وافتح الملف، ماين كرافت هيستورد باقة السكنات. بعدها من <b>Profile ← Skins</b> اختار السكن اللي تحبه."
   };
-  var state={q:"",cat:"الكل",ver:"",arabic:false,sort:"dl"};
+  var state={q:"",cat:"الكل",ver:"",arabic:false,sort:"dl",favsOnly:false};
   var ALL=[], grid=document.getElementById("grid");
+
+  /* ===== المفضلة: محفوظة على الجهاز في localStorage ===== */
+  var FAV_KEY="modaty_favs_v1";
+  var FAVS=(function(){try{var a=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}})();
+  var HEART='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.7c-.3 0-.6-.1-.8-.3C7.1 17 3 13.5 3 9.4 3 6.5 5.2 4.3 8 4.3c1.6 0 3.1.7 4 1.9 1-1.2 2.4-1.9 4-1.9 2.8 0 5 2.2 5 5.1 0 4.1-4.1 7.6-8.2 11-.2.2-.5.3-.8.3z"/></svg>';
+  function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(FAVS));}catch(e){}}
+  function isFav(slug){return FAVS.indexOf(slug)!==-1;}
+  function favLabel(slug){return isFav(slug)?"شيل من المفضلة":"أضف للمفضلة";}
+  function favBtnHTML(slug){return isFav(slug)?(HEART+" في المفضلة"):"+ أضف للمفضلة";}
+  function syncFavUI(){
+    var c=document.getElementById("favCount"); if(c) c.textContent=FAVS.length;
+    var b=document.querySelector(".chip.fav-chip"); if(b) b.setAttribute("aria-pressed",state.favsOnly?"true":"false");
+    var s=document.getElementById("favBtn2");
+    if(s){var sl=s.getAttribute("data-slug"); if(sl){s.innerHTML=favBtnHTML(sl);s.setAttribute("aria-pressed",isFav(sl)?"true":"false");s.className="alt fav-toggle"+(isFav(sl)?" on":"");}}
+  }
+  function toggleFav(slug){
+    var i=FAVS.indexOf(slug);
+    if(i===-1) FAVS.push(slug); else FAVS.splice(i,1);
+    saveFavs(); render(); syncFavUI();
+  }
+  function syncFilterUI(){
+    [].forEach.call(document.querySelectorAll(".chip[data-cat]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===state.cat);});
+    [].forEach.call(document.querySelectorAll(".fchip[data-ver]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-ver")===state.ver);});
+    var ab=document.getElementById("arabicBtn"); if(ab) ab.setAttribute("aria-pressed",state.arabic);
+  }
 
   function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();}
   function numDownloads(s){s=(s||"").replace(/,/g,"").trim();var m=s.match(/^([\d.]+)\s*([KM]?)/);if(!m)return 0;var v=parseFloat(m[1]);if(m[2]==="M")v*=1e6;else if(m[2]==="K")v*=1e3;return v;}
@@ -45,7 +70,8 @@
     var square=(m.typeKey==="pack"||m.typeKey==="shader"||m.typeKey==="skin");
     var img=m.img?('<img loading="lazy" decoding="async" src="'+esc(m.img)+'" alt="'+esc(m.name)+'" onerror="this.style.display=\'none\'">'):"";
     return '<div class="card" data-slug="'+esc(m.slug)+'" role="button" tabindex="0" aria-label="'+esc(m.name)+'">'
-      +'<div class="thumb'+(square?' square':'')+'">'+img+'<span class="tbadge">'+esc(m.type)+'</span></div>'
+      +'<div class="thumb'+(square?' square':'')+'">'+img+'<span class="tbadge">'+esc(m.type)+'</span>'
+      +'<button class="fav'+(isFav(m.slug)?' on':'')+'" data-fav="'+esc(m.slug)+'" aria-pressed="'+(isFav(m.slug)?'true':'false')+'" aria-label="'+favLabel(m.slug)+'" title="'+favLabel(m.slug)+'">'+HEART+'</button></div>'
       +'<div class="cbody"><h3 class="cname">'+esc(m.name)+'</h3><p class="cdesc">'+esc(m.desc)+'</p>'
       +'<div class="meta"><span class="tag ver">'+esc(m.ver)+'</span><span class="tag">'+esc(m.size)+' ميجا</span></div>'
       +'<div class="cfoot"><span class="dl">تحميل <b>'+esc(fmtDownloads(m.downloads))+'</b></span>'
@@ -53,18 +79,32 @@
   }
   function render(){
     var q=norm(state.q);
-    var list=sorted(pageItems().filter(function(m){return passes(m)&&searchHit(m,q);}));
-    if(PAGE==="home") list=list.slice(0,12);
+    var base=state.favsOnly?ALL.filter(function(m){return isFav(m.slug);}):pageItems();
+    var list=sorted(base.filter(function(m){return (state.favsOnly||passes(m))&&searchHit(m,q);}));
+    if(PAGE==="home"&&!state.favsOnly) list=list.slice(0,12);
     grid.innerHTML=list.map(cardHTML).join("");
-    var em=document.getElementById("empty"); if(em) em.hidden=list.length>0;
+    var em=document.getElementById("empty");
+    if(em){
+      if(list.length===0){
+        em.hidden=false;
+        em.textContent=state.favsOnly
+          ?"لسه مفيش مودات في المفضلة. دوس على القلب اللي على أي مود تحبه، وهتلاقيه هنا وهيفضل محفوظ بعد ما تقفل التطبيق."
+          :"مفيش حاجة بالشروط دي. جرّب تشيل فلتر.";
+      } else em.hidden=true;
+    }
+    syncFavUI();
   }
   function buildControls(){
     var items=pageItems();
     var cats=[]; items.forEach(function(m){if(cats.indexOf(m.cat)===-1)cats.push(m.cat);});
     var counts={}; items.forEach(function(m){counts[m.cat]=(counts[m.cat]||0)+1;});
+    var favChip='<button class="chip fav-chip" data-favfilter="1" aria-pressed="'+(state.favsOnly?'true':'false')+'">'+HEART+'<span>المفضلة</span> <small id="favCount">'+FAVS.length+'</small></button>';
+    var fb=document.getElementById("favbar");
+    if(fb) fb.innerHTML=favChip;
     var cw=document.getElementById("cats");
     if(cw){
-      cw.innerHTML=[["الكل",items.length]].concat(cats.map(function(c){return [c,counts[c]];})).map(function(p){
+      cw.innerHTML=(fb?"":favChip)
+        +[["الكل",items.length]].concat(cats.map(function(c){return [c,counts[c]];})).map(function(p){
         return '<button class="chip" data-cat="'+esc(p[0])+'" aria-pressed="'+(p[0]===state.cat)+'">'+esc(p[0])+' <small>'+p[1]+'</small></button>';
       }).join("");
     }
@@ -138,6 +178,7 @@
       +'<div class="actions"><button class="get" id="dlBtn2">تحميل</button>'
       +'<button class="get" id="openBtn2">افتح في ماين كرافت</button>'
       +'<a class="alt" href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">صفحة المصدر</a>'
+      +'<button class="alt fav-toggle'+(isFav(m.slug)?' on':'')+'" id="favBtn2" data-slug="'+esc(m.slug)+'" aria-pressed="'+(isFav(m.slug)?'true':'false')+'">'+favBtnHTML(m.slug)+'</button>'
       +'<button class="alt" id="closeBtn2">رجوع</button></div>'
       +'<div class="note" id="installNote" hidden></div></div>';
     document.getElementById("overlay").classList.add("open");
@@ -145,6 +186,8 @@
     try{history.replaceState(null,"","#"+m.slug);}catch(e){}
     document.getElementById("closeBtn").onclick=closeMod;
     document.getElementById("closeBtn2").onclick=closeMod;
+    var fv=document.getElementById("favBtn2");
+    if(fv) fv.onclick=function(){ toggleFav(m.slug); };
     var hl=document.getElementById("hintLine");
     if(hl && inAppBrowser()) hl.innerHTML="أنت فاتح الصفحة من متصفح جوّه تطبيق. افتحها في <b>كروم</b> عشان التنزيل يشتغل صح.";
     var dl=document.getElementById("dlBtn2");
@@ -159,24 +202,35 @@
   }
   document.addEventListener("click",function(e){
     if(e.target.closest&&e.target.closest(".get")) return;
+    var fbt=e.target.closest?e.target.closest(".fav"):null;
+    if(fbt){ e.preventDefault(); e.stopPropagation(); toggleFav(fbt.getAttribute("data-fav")); return; }
+    var fch=e.target.closest?e.target.closest(".chip.fav-chip"):null;
+    if(fch){
+      state.favsOnly=!state.favsOnly;
+      if(state.favsOnly){ state.cat="الكل"; state.ver=""; state.arabic=false; syncFilterUI(); }
+      render(); return;
+    }
     var c=e.target.closest?e.target.closest(".card"):null;
     if(c){openMod(c.getAttribute("data-slug"));return;}
     if(e.target.id==="overlay"){closeMod();return;}
     var ch=e.target.closest?e.target.closest(".chip"):null;
     if(ch&&ch.getAttribute("data-cat")){
       state.cat=ch.getAttribute("data-cat");
-      [].forEach.call(document.querySelectorAll(".chip"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===state.cat);});
+      state.favsOnly=false;
+      syncFilterUI();
       render();return;
     }
     var fc=e.target.closest?e.target.closest(".fchip"):null;
     if(fc&&fc.getAttribute("data-ver")!==null){
       state.ver=fc.getAttribute("data-ver");
-      [].forEach.call(document.querySelectorAll(".fchip"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-ver")===state.ver);});
+      state.favsOnly=false;
+      syncFilterUI();
       render();return;
     }
     if(e.target.id==="arabicBtn"){
       state.arabic=!state.arabic;
-      e.target.setAttribute("aria-pressed",state.arabic);
+      state.favsOnly=false;
+      syncFilterUI();
       render();
     }
   });
