@@ -1,8 +1,8 @@
 /* موداتي — service worker */
-const VERSION = "modaty-v14";
+const VERSION = "modaty-v16";
 const SHELL = [
   "./", "./index.html", './install-app.js?v=1', "./mods.html", "./skins.html", "./maps.html", "./packs.html",
-  "./guide.html", "./mods.json", "./styles.css", "./app.js",
+  "./guide.html", "./mods.json", "./reviews.json", "./styles.css", "./app.js",
   "./manifest.webmanifest", "./logo.png",
   "./icon-192-v3.png", "./icon-512-v3.png", "./icon-512-maskable-v2.png", "./apple-touch-icon-v3.png", "./favicon-32-v2.png"
 ];
