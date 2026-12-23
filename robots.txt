@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modaty.pages.dev/sitemap.xml
