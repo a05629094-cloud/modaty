@@ -803,6 +803,7 @@
     PUB=(d&&d.items&&typeof d.items==="object")?d.items:{};
   }).catch(function(){PUB={};});
 
+  if(grid) grid.innerHTML='<div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>';
   fetch("./mods.json",{cache:"no-cache"}).then(function(r){return r.json();}).then(function(d){
     ALL=d.items||[];
     ALL.forEach(function(m){
