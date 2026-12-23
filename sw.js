@@ -1,7 +1,6 @@
 /* موداتي — service worker */
 const VERSION = "modaty-v23"; /* bump */
 const SHELL = [
-  "./about.html", "./faq.html", "./contact.html", "./privacy.html", "./pages.css",
   "./", "./index.html", './install-app.js?v=1', "./mods.html", "./skins.html", "./maps.html", "./packs.html",
   "./guide.html", "./mods.json", "./reviews.json", "./styles.css", "./app.js",
   "./manifest.webmanifest", "./logo.png",

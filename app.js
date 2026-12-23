@@ -252,7 +252,7 @@
       +'<div class="thumb'+(square?' square':'')+'">'+img+badge
       +'<button class="fav'+(isFav(m.slug)?' on':'')+'" data-fav="'+esc(m.slug)+'" aria-pressed="'+(isFav(m.slug)?'true':'false')+'" aria-label="'+favLabel(m.slug)+'" title="'+favLabel(m.slug)+'">'+HEART+'</button></div>'
       +'<div class="cbody"><h3 class="cname">'+esc(m.name)+'</h3><p class="cdesc">'+esc(m.desc)+'</p>'
-      +'<div class="meta"><span class="tag ver">'+esc(m.ver)+'</span><span class="tag">'+esc(m.size)+' ميجا</span>'
+      +'<div class="meta"><span class="tag ver'+(m.ver?'':' unknown')+'"'+(m.ver?'':' title="مش معروف يشغل على أي نسخة"')+'>'+(m.ver?esc(m.ver):'نسخته مش معروفة')+'</span><span class="tag">'+esc(m.size)+' ميجا</span>'
       +'<span class="tag steps" title="خطوات التركيب">'+stepsOf(m)+' خطوات</span>'+pubBadgeHTML(m.slug)+starsHTML(m.slug)+'</div>'
       +'<div class="cfoot"><span class="dl">تحميل <b>'+esc(fmtDownloads(m.downloads))+'</b></span>'
       +'<a class="get" href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">تحميل</a></div></div></div>';
@@ -305,7 +305,7 @@
   function passes(m){
     if(state.cat!=="الكل"&&m.cat!==state.cat) return false;
     if(state.ver&&m.ver!==state.ver) return false;
-    if(state.mine&&verNum(m.ver)>verNum(state.mine)) return false;
+    if(state.mine){ if(!m.ver) return false; if(verNum(m.ver)>verNum(state.mine)) return false; }
     if(state.arabic&&!m.arabic) return false;
     return true;
   }
@@ -345,8 +345,10 @@
     var note=document.getElementById("verNote");
     if(note){
       if(state.mine){
+        var unk=base.filter(function(m){return !m.ver&&searchHit(m,q);}).length;
         note.hidden=false;
-        note.innerHTML="بتشوف المودات اللي اتعملت على إصدار <b>"+esc(state.mine)+"</b> أو أقدم — دي اللي بتشتغل عادةً على إصدارك. ("+list.length+" مود)";
+        note.innerHTML="بتشوف المودات اللي اتعملت على إصدار <b>"+esc(state.mine)+"</b> أو أقدم — دي اللي بتشتغل عادةً على نسختك. ("+list.length+" مود)"
+          +(unk?(" وفيه <b>"+unk+"</b> مود نسختهم مش معروفة، فمش بقولك إنهم شغالين على نسختك — دول بيظهروا لما تشيل الفلتر."):"");
       } else note.hidden=true;
     }
     syncFavUI(); syncBundleBtns(); renderBundleBar();
@@ -380,8 +382,8 @@
     if(filters&&!document.getElementById("mineSel")){
       var grp=document.createElement("div");
       grp.className="fgroup mine-grp";
-      grp.innerHTML='<span class="flabel">إصداري</span><select class="fsel" id="mineSel" aria-label="إصداري من ماين كرافت">'
-        +'<option value="">اختار إصدارك</option>'+vs.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join("")
+      grp.innerHTML='<span class="flabel">شغال على نسختك</span><select class="fsel" id="mineSel" aria-label="شغال على نسختك من ماين كرافت">'
+        +'<option value="">اختار نسختك</option>'+vs.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join("")
         +'</select>';
       filters.appendChild(grp);
       var sel=document.getElementById("mineSel");
