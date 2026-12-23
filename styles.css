@@ -273,19 +273,4 @@ h1,h2,h3{line-height:1.45;letter-spacing:0;text-wrap:balance}
 @keyframes shimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){.card,.get,.alt,.mini-b{transition:none}.fav.on{animation:none}.skel-card:before{animation:none}}
 
-/* responsive: tablet / desktop / TV (الموبايل زي ما هو) */
-@media(min-width:1200px){
-  .wrap{max-width:1240px;padding:0 28px}
-  #grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-}
-@media(min-width:1600px){
-  html{font-size:18px}
-  .wrap{max-width:1440px;padding:0 64px}
-  #grid{gap:22px}
-  .get,.alt,.mini-b,.fav,.fchip,.fsel{min-height:48px}
-}
-@media(min-width:2100px){
-  html{font-size:20px}
-  .wrap{max-width:1760px;padding:0 96px}
-}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--champ);outline-offset:3px;border-radius:10px}
+
