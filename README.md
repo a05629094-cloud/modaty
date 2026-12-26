@@ -2,8 +2,8 @@
 
 كتالوج عربي لمودات ماين كرافت **بيدروك** (Bedrock Edition): أدونات، ريسورس باكات، شيدرز، وعوالم — بشرح عربي، ونسخة بيدروك اللي كل ملف اتعمل عليها، وتحميل مباشر للملف.
 
-- الموقع: https://a05629094-cloud.github.io/modaty/
-- دليل التركيب: https://a05629094-cloud.github.io/modaty/guide.html
+- الموقع: https://modaty.pages.dev/
+- دليل التركيب: https://modaty.pages.dev/guide
 
 ## إزاي بيشتغل
 
